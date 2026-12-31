@@ -36,6 +36,7 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 @media(max-width:650px){.top{padding:15px var(--edge);gap:12px}.mark span{display:none}.top .reach{display:none}.nav{gap:14px;font-size:11px}.nav a:nth-child(3){display:none}.scene{padding-top:95px;padding-bottom:55px}.hero{min-height:100svh}.hero h1{font-size:clamp(60px,15vw,108px)}.hero-foot{bottom:18px;font-size:10px}.hero-foot .role{display:none}.intro-grid,.impact-layout,.case-panel{grid-template-columns:1fr}.intro-grid{gap:30px}.intro-copy .body{font-size:17px}.stats{margin-top:24px;padding-top:20px}.stat span{font-size:10px}.film{aspect-ratio:16/10}.scene-work{gap:20px}.case-panel{min-height:0;padding:25px}.case-copy h3{font-size:37px}.card-visual{max-width:360px;width:100%;margin:auto}.mock-window{transform:none}.scene-impact .h2{font-size:51px}.stage{gap:16px}.stage p{font-size:14px}.contact{min-height:75svh}.chatty{width:62px;height:62px;right:16px;bottom:16px}.chatty-panel{bottom:92px;right:16px}.credits{max-width:calc(100vw - 115px)}.hero .lead{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.cursor{display:none!important}[data-reveal]{opacity:1;transform:none}.hero-media video{display:none!important}}
 .chatty-panel{width:min(380px,calc(100vw - 48px));height:min(580px,calc(100vh - 124px));padding:0;overflow:hidden;border-radius:16px}.chatty-panel iframe{display:block;width:100%;height:100%;border:0;background:#172538}.chatty-panel .close{position:absolute;top:10px;right:9px;z-index:2;background:#07111ee6;border:1px solid #ffffff35;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;line-height:1;padding:0;color:white;font-size:21px}.chatty-panel .close:hover{background:#24384b}@media(max-width:650px){.chatty-panel{width:calc(100vw - 32px);height:min(580px,calc(100vh - 104px));right:16px;bottom:92px}}
+.stat[role="button"]{cursor:pointer}.stat[role="button"]:focus-visible{outline:2px solid #287351;outline-offset:6px;border-radius:5px}.stat b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 </section>
 <section class="scene scene-intro" id="story"><div class="intro-grid">
 <div class="intro-copy" data-reveal><div class="eyebrow intro-kicker">A career in building</div><h2 class="h2">Complexity,<br>made useful.</h2><p class="body">I connect strategy, platforms and operations to make emerging technology tangible — with a product leader's discipline and a founder's curiosity.</p>
-<div class="stats"><div class="stat"><b>15+</b><span>Years of experience</span></div><div class="stat"><b>80+</b><span>Lifecycle initiatives</span></div><div class="stat"><b>70+</b><span>Countries</span></div></div></div>
+<div class="stats"><div class="stat" role="button" tabindex="0" aria-label="15+ Years of experience. Replay animated statistic"><b data-count-to="15" data-suffix="+">15+</b><span>Years of experience</span></div><div class="stat" role="button" tabindex="0" aria-label="80+ Lifecycle initiatives. Replay animated statistic"><b data-count-to="80" data-suffix="+">80+</b><span>Lifecycle initiatives</span></div><div class="stat" role="button" tabindex="0" aria-label="70+ Countries. Replay animated statistic"><b data-count-to="70" data-suffix="+">70+</b><span>Countries</span></div></div></div>
 <div class="film" data-reveal><div class="film-initials">NCM.</div><video id="intro-preview" src="https://betterplanetcoop.github.io/AI-First%20Fintech%20Leadership%20Portfolio.mp4" muted playsinline loop preload="metadata" aria-hidden="true"></video><div class="film-caption"><div><div class="label">Portfolio introduction</div><strong>Meet the product leader</strong></div><button class="play-film open-film" aria-label="Play Nicole's introduction">▶</button></div></div>
 </div></section>
 <section class="scene scene-work" id="live-work">
@@ -612,6 +613,92 @@ const navLinks=[...document.querySelectorAll('.nav a')];if('IntersectionObserver
   }
   window.addEventListener('pagehide',sendSummary);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){flushDwell();if(intentTimer){clearTimeout(intentTimer);intentTimer=0;}}else refreshProduct(); });
+})();
+</script>
+
+<!-- Original NCM count-up and confetti effects restored -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var stats=Array.from(document.querySelectorAll('.stats .stat'));
+  var animationFrames=new WeakMap();
+  function animateHeroCounter(el){
+    if(!el)return;
+    var existing=animationFrames.get(el);if(existing)cancelAnimationFrame(existing);
+    var target=parseInt(el.dataset.countTo||'0',10),suffix=el.dataset.suffix||'';
+    if(reduced.matches){el.textContent=target+suffix;return;}
+    var start=performance.now(),duration=2400;
+    el.textContent='0'+suffix;
+    function tick(now){
+      var p=Math.max(0,Math.min(1,(now-start)/duration));
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suffix;
+      if(p<1)animationFrames.set(el,requestAnimationFrame(tick));else animationFrames.delete(el);
+    }
+    animationFrames.set(el,requestAnimationFrame(tick));
+  }
+  function playAll(){stats.forEach(function(stat){animateHeroCounter(stat.querySelector('[data-count-to]'));});}
+  stats.forEach(function(stat){
+    function replay(){animateHeroCounter(stat.querySelector('[data-count-to]'));}
+    stat.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')replay();});
+    stat.addEventListener('click',replay);
+    stat.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();stat.click();}});
+  });
+  var group=document.querySelector('.stats');
+  if(group&&!reduced.matches&&'IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=.25;})){observer.disconnect();playAll();}
+    },{threshold:[.25]});
+    observer.observe(group);
+  }else if(group&&!reduced.matches){playAll();}
+  function burstConfettiFromClick(e){
+    if(e && e.__ncmConfettiBurst)return;
+    if(e)e.__ncmConfettiBurst=true;
+    if(typeof confetti!=='function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(document.body.classList.contains('boardroom-mode'))return;
+    var light=!!(e.target.closest && e.target.closest('.scene-intro,.contact'));
+    var origin={
+      x:Math.min(1,Math.max(0,(e.detail===0 && e.target.getBoundingClientRect ? (e.target.getBoundingClientRect().left+e.target.getBoundingClientRect().width/2) : e.clientX)/window.innerWidth)),
+      y:Math.min(1,Math.max(0,(e.detail===0 && e.target.getBoundingClientRect ? (e.target.getBoundingClientRect().top+e.target.getBoundingClientRect().height/2) : e.clientY)/window.innerHeight))
+    };
+    if(light){
+      confetti({
+        particleCount:120,
+        spread:96,
+        startVelocity:40,
+        gravity:.92,
+        scalar:1.02,
+        ticks:240,
+        colors:['#7EDFD6','#7c5cfc','#ff8fb1','#f2b84b','#5aa9e6','#ffffff'],
+        origin:origin
+      });
+      setTimeout(function(){
+        confetti({
+          particleCount:55,
+          spread:68,
+          startVelocity:26,
+          gravity:.82,
+          scalar:.86,
+          ticks:210,
+          colors:['#7EDFD6','#7c5cfc','#ff8fb1','#f2b84b','#5aa9e6'],
+          origin:{x:origin.x,y:Math.max(0,origin.y-.04)}
+        });
+      },110);
+      return;
+    }
+    confetti({
+      particleCount:120,
+      spread:90,
+      startVelocity:38,
+      gravity:1,
+      scalar:1,
+      colors:['#7EDFD6','#7c5cfc','#ffffff'],
+      origin:origin
+    });
+  }
+
+  document.addEventListener('click',burstConfettiFromClick,true);
 })();
 </script>
 </body>
