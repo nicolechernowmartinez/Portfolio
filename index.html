@@ -101,14 +101,517 @@ const cases=[
  {title:'Payments Operations Command Center',tag:'ACH / FedNow / FedWire / RTP',desc:'Specialist AI teams inspect rail-specific evidence and risk with human SME approval and durable audit trails.',url:'https://agentic-incident-lab.vercel.app/?workspace=platform&rail=ach&scenario=healthy',labels:['Rails','Risk','Review'],glow:'#24596b'},
  {title:'Product Growth Intelligence',tag:'Product health / measurable value',desc:'Turn fragmented signals into a measurable view of product health for product and executive teams.',url:'https://product-growth.vercel.app/?ref=demo',labels:['Signals','Score','Focus'],glow:'#2c6650'},
  {title:'Product Second Brain',tag:'Context / product knowledge',desc:'An AI-powered workspace to organize product knowledge, explore ideas and turn context into decisions.',url:'https://product-second-brain.vercel.app/',labels:['Ideas','Context','Action'],glow:'#4d4374'}];
-const buttons=[...document.querySelectorAll('.case-button')];const panel=document.getElementById('case-panel');function select(i){let c=cases[i];buttons.forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});document.getElementById('case-tag').textContent=c.tag;document.getElementById('case-title').textContent=c.title;document.getElementById('case-description').textContent=c.desc;document.getElementById('case-link').href=c.url;document.getElementById('visual-title').textContent=c.title+' · Workspace';c.labels.forEach((s,k)=>document.getElementById('v-label'+(k+1)).textContent=s);panel.style.setProperty('--case-glow',c.glow)}
+const buttons=[...document.querySelectorAll('.case-button')];const panel=document.getElementById('case-panel');function select(i){let c=cases[i];buttons.forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});document.getElementById('case-tag').textContent=c.tag;document.getElementById('case-title').textContent=c.title;document.getElementById('case-description').textContent=c.desc;document.getElementById('case-link').href=c.url;document.getElementById('visual-title').textContent=c.title+' · Workspace';c.labels.forEach((s,k)=>document.getElementById('v-label'+(k+1)).textContent=s);panel.style.setProperty('--case-glow',c.glow);if(window.ncmProductSelected)window.ncmProductSelected(i)}
 buttons.forEach((b,i)=>{b.addEventListener('click',()=>select(i));b.addEventListener('keydown',e=>{let next=e.key==='ArrowRight'||e.key==='ArrowDown'?(i+1)%buttons.length:e.key==='ArrowLeft'||e.key==='ArrowUp'?(i+buttons.length-1)%buttons.length:e.key==='Home'?0:e.key==='End'?buttons.length-1:-1;if(next>=0){e.preventDefault();select(next);buttons[next].focus()}})});select(0);
-const chatty=document.getElementById('chatty'),chatPanel=document.getElementById('chatty-panel'),chatFrame=document.getElementById('chatty-frame');function track(event,details){if(typeof gtag==='function')gtag('event',event,details||{});}function toggleChat(open){const wasOpen=chatPanel.classList.contains('open');chatPanel.classList.toggle('open',open);chatty.setAttribute('aria-expanded',String(open));chatty.setAttribute('aria-label',open?'Close Portfolio Docent':'Open Portfolio Docent');if(open){if(!chatFrame.getAttribute('src'))chatFrame.src=chatFrame.dataset.src;videos[2].pause();if(!wasOpen)track('portfolio_chatty_open',{assistant:'ncm-guide'});}else{if(!reduced)videos[2].play().catch(()=>{});if(wasOpen)track('portfolio_chatty_close',{assistant:'ncm-guide'});}}chatty.onclick=()=>toggleChat(!chatPanel.classList.contains('open'));chatPanel.querySelector('.close').onclick=()=>toggleChat(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleChat(false)});
+const chatty=document.getElementById('chatty'),chatPanel=document.getElementById('chatty-panel'),chatFrame=document.getElementById('chatty-frame');function track(event,details){if(typeof gtag==='function')gtag('event',event,details||{});}function toggleChat(open){const wasOpen=chatPanel.classList.contains('open');chatPanel.classList.toggle('open',open);chatty.setAttribute('aria-expanded',String(open));chatty.setAttribute('aria-label',open?'Close Portfolio Docent':'Open Portfolio Docent');if(window.ncmChatSession)window.ncmChatSession(open);if(open){if(!chatFrame.getAttribute('src'))chatFrame.src=chatFrame.dataset.src;videos[2].pause();if(!wasOpen)track('portfolio_chatty_open',{assistant:'ncm-guide'});}else{if(!reduced)videos[2].play().catch(()=>{});if(wasOpen)track('portfolio_chatty_close',{assistant:'ncm-guide'});}}chatty.onclick=()=>toggleChat(!chatPanel.classList.contains('open'));chatPanel.querySelector('.close').onclick=()=>toggleChat(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleChat(false)});
 const canvas=document.getElementById('flow'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1;function resize(){const b=canvas.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.max(1,w*dpr);canvas.height=Math.max(1,h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}resize();window.addEventListener('resize',resize);
 let raf,visible=true;function draw(t){ctx.clearRect(0,0,w,h);const time=t*.00035;const cx=w*.78+(seen?(px-w*.5)*.035:0),cy=h*.42+(seen?(py-h*.5)*.025:0);for(let j=0;j<18;j++){ctx.beginPath();const ry=(j-8)*18;for(let k=0;k<=100;k++){let x=w*.33+k*w*.008,y=cy+ry+Math.sin(k*.045+time+j*.15)*Math.min(120,h*.18)+Math.cos(k*.025-time)*32;if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle='rgba(126,240,225,'+(.015+(j%5)*.013)+')';ctx.lineWidth=1.2;ctx.stroke()}let g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(w*.35,h*.6));g.addColorStop(0,'rgba(77,186,199,.12)');g.addColorStop(1,'rgba(77,186,199,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);for(let j=0;j<40;j++){let an=j*2.399+time*.12,rr=18+(j*37)%Math.min(w*.38,300),x=cx+Math.cos(an)*rr*1.65,y=cy+Math.sin(an)*rr*.75;ctx.fillStyle='rgba(173,254,221,'+(.15+(j%5)*.08)+')';ctx.beginPath();ctx.arc(x,y,j%9===0?2:1,0,Math.PI*2);ctx.fill()}if(!reduced&&visible)raf=requestAnimationFrame(draw)}
 draw(0);if('IntersectionObserver'in window){new IntersectionObserver(entries=>{let yes=entries[0].isIntersecting;if(yes&&!visible&&!reduced){visible=true;raf=requestAnimationFrame(draw)}else if(!yes&&visible){visible=false;cancelAnimationFrame(raf);videos[0].pause()}if(yes&&!reduced)videos[0].play().catch(()=>{})},{threshold:.05}).observe(document.querySelector('.hero'))}
 document.querySelectorAll('a[href^="full-portfolio.html"]').forEach(a=>a.addEventListener('click',()=>track('portfolio_full_portfolio_open',{source:'cinematic_home'})));document.getElementById('case-link').addEventListener('click',()=>track('portfolio_product_open',{product:document.getElementById('case-title').textContent,source:'cinematic_home'}));document.querySelectorAll('.open-film').forEach(btn=>btn.addEventListener('click',()=>track('portfolio_video_open',{source:'cinematic_home'})));
 const navLinks=[...document.querySelectorAll('.nav a')];if('IntersectionObserver'in window){const n=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}})},{threshold:.4});document.querySelectorAll('main section').forEach(s=>n.observe(s))}
+})();
+</script>
+<!-- NCM GA4 cinematic homepage deep telemetry -->
+<script>
+(function () {
+  'use strict';
+  if (window.__ncmGa4DeepTracking) return;
+  window.__ncmGa4DeepTracking = true;
+
+  function ga(eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', eventName, Object.assign({source:'cinematic_home',page_path:location.pathname},params || {})); } catch (e) {}
+  }
+
+  function txt(el) {
+    return ((el && (el.innerText || el.textContent)) || '')
+      .trim().replace(/\s+/g, ' ').slice(0, 180);
+  }
+
+  function hostFrom(url) {
+    try { return new URL(url, window.location.href).hostname || ''; } catch (e) { return ''; }
+  }
+
+  function safeLink(url){try{var u=new URL(url,location.href);return /^https?:$/.test(u.protocol)?(u.origin+u.pathname+u.hash).slice(0,100):u.protocol}catch(_){return ''}}
+  function safeUtm() {
+    var q = new URLSearchParams(window.location.search);
+    return {
+      utm_source: (q.get('utm_source') || '').slice(0,100),
+      utm_medium: (q.get('utm_medium') || '').slice(0,100),
+      utm_campaign: (q.get('utm_campaign') || '').slice(0,100),
+      utm_content: (q.get('utm_content') || '').slice(0,100),
+      utm_term: (q.get('utm_term') || '').slice(0,100)
+    };
+  }
+
+  function viewportBucket() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (w < 600) return 'mobile';
+    if (w < 900) return 'tablet';
+    return 'desktop';
+  }
+
+  function placementFor(link) {
+    if(link.closest('.nav,.top'))return 'navigation';
+    if(link.closest('.hero .actions,.hero-foot'))return 'hero_cta';
+    if(link.closest('#case-panel'))return 'portfolio_product';
+    if(link.closest('.contact-actions'))return 'contact';
+    if(link.closest('.credits'))return 'footer';
+    return 'other';
+  }
+
+  function productNameFor(el) {return el.closest('#case-panel') ? txt(document.getElementById('case-title')) : '';}
+
+  // Session/landing context — no PII, no full query string.
+  var utm = safeUtm();
+  ga('portfolio_session_start', {
+    page_path: window.location.pathname,
+    referrer_host: document.referrer ? hostFrom(document.referrer) : 'direct',
+    viewport_type: viewportBucket(),
+    viewport_width: window.innerWidth || 0,
+    viewport_height: window.innerHeight || 0,
+    language: (navigator.language || '').slice(0,20),
+    utm_source: utm.utm_source,
+    utm_medium: utm.utm_medium,
+    utm_campaign: utm.utm_campaign,
+    utm_content: utm.utm_content,
+    utm_term: utm.utm_term
+  });
+
+  // Every link click, normalized into one event, plus specific product/download/contact events.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+
+    var rawHref = link.getAttribute('href') || '';
+    var absHref = link.href || rawHref;
+    var placement = placementFor(link);
+    var productName = productNameFor(link);
+    var label = txt(link);
+    var targetHost = hostFrom(absHref);
+    var isExternal = /^https?:/i.test(absHref) && targetHost && targetHost !== window.location.hostname;
+    var isMail = /^mailto:/i.test(rawHref);
+    var isTel = /^tel:/i.test(rawHref); var isLinkedIn = /(^|\.)linkedin\.com$/.test(targetHost);
+    var isDownload = /\.(pdf|docx?|xlsx?|pptx?|csv|zip)(?:$|[?#])/i.test(absHref);
+
+    ga('portfolio_link_click', {
+      link_text: label,
+      link_url: safeLink(absHref),
+      destination_host: targetHost,
+      placement: placement,
+      product_name: productName,
+      external_link: isExternal ? 'yes' : 'no',
+      link_target: link.getAttribute('target') || '',
+      page_path: window.location.pathname
+    });
+
+    if (productName) {
+      ga('portfolio_product_click', {
+        product_name: productName,
+        placement: placement,
+        link_url: safeLink(absHref),
+        destination_host: targetHost
+      });
+    }
+
+    if (isExternal) {
+      ga('portfolio_outbound_click', {
+        link_text: label,
+        destination_host: targetHost,
+        link_url: safeLink(absHref),
+        placement: placement,
+        product_name: productName
+      });
+    }
+
+    if (isDownload) {
+      ga('portfolio_download', {
+        file_name: absHref.split('/').pop().split(/[?#]/)[0].slice(0,160),
+        file_url: safeLink(absHref),
+        placement: placement
+      });
+    }
+
+    if (isMail || isTel || isLinkedIn) {
+      ga('portfolio_contact_intent', {
+        contact_type: isMail ? 'email' : isTel ? 'phone' : 'linkedin',
+        placement: placement,
+        link_text: label
+      });
+    }
+  }, true);
+
+  // Visibility: which major sections and product cards were actually seen.
+  var seenSections = new WeakSet();
+  
+  if ('IntersectionObserver' in window) {
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.35 || seenSections.has(entry.target)) return;
+        seenSections.add(entry.target);
+        ga('portfolio_section_view', {
+          section_id: entry.target.id || '',
+          section_name: txt(entry.target.querySelector('h1,h2'))
+        });
+      });
+    }, { threshold: [0.35] });
+
+    document.querySelectorAll('#welcome,#story,#live-work,#leadership-approach,#connect').forEach(function (el) {
+      sectionObserver.observe(el);
+    });
+
+    // Dynamic product impressions are tracked by the product panel telemetry below.
+  }
+
+  // Scroll depth milestones.
+  var scrollMarks = {25:false,50:false,75:false,90:false,100:false};
+  function trackScroll() {
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var pct = Math.min(100, Math.round((window.scrollY / max) * 100));
+    [25,50,75,90,100].forEach(function (m) {
+      if (!scrollMarks[m] && pct >= m) {
+        scrollMarks[m] = true;
+        ga('portfolio_scroll_depth', { percent_scrolled: m });
+      }
+    });
+  }
+  window.addEventListener('scroll', trackScroll, { passive:true });
+  trackScroll();
+
+  // Meaningful time-on-page milestones; GA4 also records user_engagement automatically.
+  [15,30,60,120,300].forEach(function (seconds) {
+    setTimeout(function () {
+      if (!document.hidden) ga('portfolio_time_milestone', { seconds_engaged: seconds });
+    }, seconds * 1000);
+  });
+
+  // Existing homepage Chatty open and close events remain active.
+
+  // YouTube iframe exposure (playback itself is not inferred without YouTube Player API).
+
+  // Capture exit context once per page lifecycle.
+  var exitSent = false;
+  function sendExit() {
+    if (exitSent) return;
+    exitSent = true;
+    ga('portfolio_page_exit', {
+      max_scroll_percent: Object.keys(scrollMarks).filter(function(k){return scrollMarks[k];}).pop() || 0,
+      page_path: window.location.pathname
+    });
+  }
+  window.addEventListener('pagehide', sendExit);
+})();
+</script>
+<script>/* NCM GA4 Maximum Useful Telemetry — invisible analytics only; no UI changes. */
+(function () {
+  'use strict';
+  if (window.__ncmMaxTelemetryLoaded) return;
+  window.__ncmMaxTelemetryLoaded = true;
+
+  function ga(name, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({source:'cinematic_home',page_path:location.pathname},params || {}));
+    } catch (_) {}
+  }
+  function txt(el) {
+    return el ? ((el.innerText || el.textContent || '').trim().replace(/\s+/g,' ').slice(0,160)) : '';
+  }
+  function now() { return Date.now(); }
+  function seconds(ms) { return Math.max(0, Math.round(ms / 1000)); }
+  function viewportType() {
+    var w = window.innerWidth || 0;
+    return w < 600 ? 'mobile' : (w < 900 ? 'tablet' : 'desktop');
+  }
+  function productName(el) {return el&&el.closest&&el.closest('#case-panel')?txt(document.getElementById('case-title')):'';}
+  function sectionName(el) {
+    if (!el) return '';
+    return txt(el.querySelector('h1,h2')) || el.id || '';
+  }
+
+  // Anonymous visit continuity. Stores only counters/timestamps in this browser; no identity or content.
+  var visitCount = 1, firstSeen = now(), previousSeen = 0;
+  try {
+    firstSeen = Number(localStorage.getItem('ncm_first_seen')) || firstSeen;
+    previousSeen = Number(localStorage.getItem('ncm_last_seen')) || 0;
+    visitCount = (Number(localStorage.getItem('ncm_visit_count')) || 0) + 1;
+    localStorage.setItem('ncm_first_seen', String(firstSeen));
+    localStorage.setItem('ncm_last_seen', String(now()));
+    localStorage.setItem('ncm_visit_count', String(visitCount));
+  } catch (_) {}
+  ga('portfolio_visit_context', {
+    visit_number: visitCount,
+    visitor_type: visitCount > 1 ? 'returning_browser' : 'first_seen_browser',
+    days_since_first_seen: Math.floor((now() - firstSeen) / 86400000),
+    days_since_previous_seen: previousSeen ? Math.floor((now() - previousSeen) / 86400000) : -1,
+    viewport_type: viewportType()
+  });
+
+  // In-session journey sequence (labels only; no copied text, form values, or PII).
+  var journey = [];
+  function addJourney(step, detail) {
+    if (journey.length >= 30) return;
+    journey.push((step + (detail ? ':' + detail : '')).slice(0,100));
+    ga('portfolio_journey_step', {
+      step_number: journey.length,
+      step_type: step,
+      step_detail: (detail || '').slice(0,100)
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a) {
+      var p = productName(a);
+      addJourney(p ? 'product_click' : 'link_click', p || txt(a));
+    }
+    var header = e.target.closest && e.target.closest('.accordion-header');
+    if (header) {
+      var shell = header.closest('.accordion-shell');
+      addJourney('section_toggle', shell ? (shell.id || sectionName(shell)) : 'section');
+    }
+  }, true);
+
+  // Active engagement clock: counts only while tab is visible and window has focus.
+  var pageStarted = now();
+  var activeMs = 0;
+  var activeSince = (!document.hidden && document.hasFocus()) ? now() : 0;
+  function pauseActive() {
+    if (activeSince) { activeMs += now() - activeSince; activeSince = 0; }
+  }
+  function resumeActive() {
+    if (!activeSince && !document.hidden && document.hasFocus()) activeSince = now();
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) {
+      pauseActive();
+      ga('portfolio_tab_state', { state:'hidden', active_seconds:seconds(activeMs) });
+    } else {
+      resumeActive();
+      ga('portfolio_tab_state', { state:'visible', active_seconds:seconds(activeMs) });
+    }
+  });
+  window.addEventListener('blur', pauseActive);
+  window.addEventListener('focus', resumeActive);
+
+  // Dwell telemetry for major sections and individual product cards.
+  var dwellMap = new Map();
+  function dwellState(el, kind, name) {
+    if (!dwellMap.has(el)) dwellMap.set(el, {kind:kind,name:name,ms:0,since:0,entered:false});
+    return dwellMap.get(el);
+  }
+  function startDwell(el, kind, name) {
+    var s=dwellState(el,kind,name);
+    if (!s.since && !document.hidden) s.since=now();
+    if (!s.entered) {
+      s.entered=true;
+      ga(kind === 'product' ? 'portfolio_product_engaged_view' : 'portfolio_section_engaged_view', {
+        name:name,
+        visibility_threshold:'60_percent'
+      });
+    }
+  }
+  function stopDwell(el) {
+    var s=dwellMap.get(el);
+    if (s && s.since) { s.ms += now()-s.since; s.since=0; }
+  }
+  if ('IntersectionObserver' in window) {
+    var dwellObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var el=entry.target;
+        var isProduct=el.classList.contains('product-card');
+        var name=isProduct ? txt(el.querySelector('.product-name')) : sectionName(el);
+        if (entry.isIntersecting && entry.intersectionRatio>=0.60) startDwell(el,isProduct?'product':'section',name);
+        else stopDwell(el);
+      });
+    },{threshold:[0,0.6]});
+    document.querySelectorAll('#welcome,#story,#live-work,#leadership-approach,#connect').forEach(function(el){dwellObserver.observe(el);});
+
+    // Product visibility and dwell use the currently selected product below.
+  }
+
+  // Dynamic product visibility: a new selection represents a different product.
+  var names=['AdvisorOS','FinOps Studio','Agentic Incident Lab','Payments Operations Command Center','Product Growth Intelligence','Product Second Brain'];
+  var productIds=["p-advisoros","p-finops-studio","p-agentic-incident-lab","p-payments-operations-command-center","p-product-growth","p-product-second-brain"];
+  var legacySelect=['hero_advisoros','hero_finops_studio','hero_agentic_incident_lab','hero_payments_ops_command_center','hero_pgi','hero_product_second_brain'];
+  var legacyTry=['advisoros_try_live','finops_studio_try','agentic_incident_lab_try','payments_ops_command_center_try','pgi_try','product_second_brain_try'];
+  var idx=0, productKeys=names.map(function(){return {}; }), viewed=new Set(), qualified=new Set(), intentTimer=0;
+  var panel=document.getElementById('case-panel'), ratio=0;
+  function refreshProduct(){
+    if(!panel)return;
+    var r=panel.getBoundingClientRect(),w=Math.max(0,Math.min(innerWidth,r.right)-Math.max(0,r.left)),h=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+    ratio=(w*h)/Math.max(1,Math.min(innerWidth,r.width)*Math.min(innerHeight,r.height));
+    var key=productKeys[idx],name=names[idx];
+    if(!document.hidden&&ratio>=.5&&!viewed.has(idx)){viewed.add(idx);ga('portfolio_product_view',{product_name:name,product_id:productIds[idx]});}
+    if(!document.hidden&&document.hasFocus()&&ratio>=.6)startDwell(key,'product',name);else stopDwell(key);
+    if(!document.hidden&&document.hasFocus()&&ratio>=.8&&!qualified.has(idx)){
+      if(!intentTimer){var chosen=idx;intentTimer=setTimeout(function(){intentTimer=0;if(chosen===idx&&!document.hidden&&document.hasFocus()&&ratio>=.8){qualified.add(chosen);ga('portfolio_product_high_intent_view',{product_name:names[chosen],visible_percent:80,sustained_seconds:3});}},3000);}
+    }else if(intentTimer){clearTimeout(intentTimer);intentTimer=0;}
+  }
+  var productRaf=0;
+  function scheduleProduct(){if(productRaf)return;productRaf=requestAnimationFrame(function(){productRaf=0;refreshProduct();});}
+  window.addEventListener('scroll',scheduleProduct,{passive:true});window.addEventListener('resize',scheduleProduct);
+  window.addEventListener('focus',refreshProduct);window.addEventListener('blur',function(){stopDwell(productKeys[idx]);if(intentTimer){clearTimeout(intentTimer);intentTimer=0;}});
+  refreshProduct();
+  function selectEvent(i){
+    ga(legacySelect[i]);ga('portfolio_product_select',{product_name:names[i],product_id:productIds[i]});
+    ga('portfolio_product_click',{product_name:names[i],placement:'hero_product'});
+    addJourney('product_click',names[i]);
+  }
+  window.ncmProductSelected=function(i){
+    if(i===idx)return;
+    stopDwell(productKeys[idx]);if(intentTimer){clearTimeout(intentTimer);intentTimer=0;}
+    idx=i;selectEvent(i);refreshProduct();
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.case-button');if(b&&Number(b.dataset.case)===idx)selectEvent(idx);
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(a.id==='case-link')ga(legacyTry[idx]);
+    var nav={'#story':'nav_about','#live-work':'nav_products','#leadership-approach':'nav_approach','#connect':'nav_contact'};
+    if(a.closest('.nav')&&nav[a.hash])ga(nav[a.hash]);
+    if(a.closest('.hero .actions')&&a.hash==='#live-work')ga('hero_see_products');
+  },true);
+  var film=document.getElementById('film-player'),filmDialog=document.getElementById('film-dialog'),filmProgress=new Set();
+  if(film){
+    film.addEventListener('play',function(){ga('portfolio_video_play',{video_name:'Meet Nicole'});addJourney('video_play','Meet Nicole');});
+    film.addEventListener('pause',function(){if(!film.ended)ga('portfolio_video_pause',{video_name:'Meet Nicole',video_seconds:Math.round(film.currentTime)});});
+    film.addEventListener('timeupdate',function(){if(!film.duration||!Number.isFinite(film.duration))return;[25,50,75,90].forEach(function(m){if(film.currentTime/film.duration*100>=m&&!filmProgress.has(m)){filmProgress.add(m);ga('portfolio_video_progress',{video_name:'Meet Nicole',video_percent:m});}});});
+    film.addEventListener('ended',function(){ga('portfolio_video_complete',{video_name:'Meet Nicole',video_percent:100});});
+    filmDialog.addEventListener('close',function(){ga('portfolio_video_close',{video_name:'Meet Nicole',video_seconds:Math.round(film.currentTime)});});
+  }
+  // Copy intent without collecting the copied content.
+  document.addEventListener('copy', function(e){
+    var sel = window.getSelection && window.getSelection();
+    var node = sel && sel.anchorNode ? (sel.anchorNode.nodeType===1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+    var p = node ? productName(node) : '';
+    var section = node && node.closest ? node.closest('section,.accordion-shell,.products-wrapper,.cs-wrapper,.pub-wrapper,.contact-wrapper') : null;
+    ga('portfolio_copy_intent', {
+      context: p ? 'product' : (section ? 'section' : 'page'),
+      product_name:p,
+      section_id:section ? (section.id || '') : ''
+    });
+    addJourney('copy', p || (section ? section.id : 'page'));
+  });
+
+  // Chatty session lifecycle follows the actual open state.
+  var chatOpenedAt=0,chatOpenCount=0;
+  window.ncmChatSession=function(open){
+    if(open && !chatOpenedAt){chatOpenCount++;chatOpenedAt=now();ga('portfolio_chatty_session_start',{open_number:chatOpenCount});addJourney('chatty_open',String(chatOpenCount));}
+    else if(!open&&chatOpenedAt){var dur=seconds(now()-chatOpenedAt);ga('portfolio_chatty_session_end',{open_number:chatOpenCount,open_seconds:dur});chatOpenedAt=0;addJourney('chatty_close',String(dur));}
+  };
+  // Scroll direction reversals and maximum exact depth (bucketed to avoid noisy event spam).
+  var lastY=window.scrollY||0, lastDir='', reversalCount=0, maxExact=0;
+  var depthBuckets={10:0,25:0,50:0,75:0,90:0,100:0};
+  function onScroll(){
+    var y=window.scrollY||0;
+    var dir=y>lastY?'down':(y<lastY?'up':lastDir);
+    if (lastDir && dir && dir!==lastDir && Math.abs(y-lastY)>20) {
+      reversalCount++;
+      if (reversalCount<=10) ga('portfolio_scroll_reversal',{direction:dir,reversal_number:reversalCount});
+    }
+    if (dir) lastDir=dir;
+    lastY=y;
+    var doc=document.documentElement;
+    var max=Math.max(1,doc.scrollHeight-window.innerHeight);
+    var pct=Math.max(0,Math.min(100,Math.round((y/max)*100)));
+    if (pct>maxExact) maxExact=pct;
+    [10,25,50,75,90,100].forEach(function(b){
+      if (!depthBuckets[b] && pct>=b) { depthBuckets[b]=1; ga('portfolio_scroll_bucket',{percent_scrolled:b,direction:dir||'down'}); }
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Performance telemetry: navigation timing, paint, LCP, CLS and long tasks.
+  var perf={ttfb_ms:null,dom_content_loaded_ms:null,load_ms:null,fcp_ms:null,lcp_ms:null,cls:0,long_tasks:0};
+  try {
+    var nav=performance.getEntriesByType('navigation')[0];
+    if (nav) {
+      perf.ttfb_ms=Math.round(nav.responseStart);
+      perf.dom_content_loaded_ms=Math.round(nav.domContentLoadedEventEnd);
+      perf.load_ms=Math.round(nav.loadEventEnd||0);
+    }
+    var paints=performance.getEntriesByType('paint');
+    paints.forEach(function(p){ if(p.name==='first-contentful-paint') perf.fcp_ms=Math.round(p.startTime); });
+    if ('PerformanceObserver' in window) {
+      try { new PerformanceObserver(function(list){ list.getEntries().forEach(function(e){ perf.lcp_ms=Math.round(e.startTime); }); }).observe({type:'largest-contentful-paint',buffered:true}); } catch(_){ }
+      try { new PerformanceObserver(function(list){ list.getEntries().forEach(function(e){ if(!e.hadRecentInput) perf.cls += e.value; }); }).observe({type:'layout-shift',buffered:true}); } catch(_){ }
+      try { new PerformanceObserver(function(list){ perf.long_tasks += list.getEntries().length; }).observe({type:'longtask',buffered:true}); } catch(_){ }
+    }
+  } catch(_) {}
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var latestNav=performance.getEntriesByType('navigation')[0];if(latestNav){perf.dom_content_loaded_ms=Math.round(latestNav.domContentLoadedEventEnd||0);perf.load_ms=Math.round(latestNav.loadEventEnd||0);}
+      ga('portfolio_performance', {
+        ttfb_ms:perf.ttfb_ms||0,
+        fcp_ms:perf.fcp_ms||0,
+        lcp_ms:perf.lcp_ms||0,
+        cls_milli:Math.round((perf.cls||0)*1000),
+        dom_content_loaded_ms:perf.dom_content_loaded_ms||0,
+        load_ms:perf.load_ms||0,
+        long_tasks:perf.long_tasks||0
+      });
+    },1500);
+  });
+
+  // JavaScript/runtime errors. Do not transmit error messages or stack traces (may contain sensitive data).
+  window.addEventListener('error', function(e){
+    var target=e.target;
+    if (target && target!==window && target.tagName) {
+      ga('portfolio_resource_error', {
+        resource_type:String(target.tagName).toLowerCase(),
+        resource_host:target.src ? (function(){try{return new URL(target.src,location.href).hostname}catch(_){return ''}})() : (target.href ? (function(){try{return new URL(target.href,location.href).hostname}catch(_){return ''}})() : '')
+      });
+      return;
+    }
+    ga('portfolio_js_error', {
+      error_name:e.error && e.error.name ? String(e.error.name).slice(0,80) : 'Error',
+      script_host:e.filename ? (function(){try{return new URL(e.filename,location.href).hostname}catch(_){return ''}})() : '',
+      line:e.lineno||0,
+      column:e.colno||0
+    });
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    var reason=e.reason;
+    ga('portfolio_unhandled_rejection', {
+      error_name:reason && reason.name ? String(reason.name).slice(0,80) : 'PromiseRejection'
+    });
+  });
+
+  // Final anonymous session summary. Event uses only aggregate behavior, not content or identity.
+  var summarySent=false;
+  function flushDwell(){
+    dwellMap.forEach(function(s,el){ if(s.since){s.ms+=now()-s.since;s.since=0;} });
+  }
+  function sendSummary(){
+    if(summarySent) return; summarySent=true;
+    pauseActive(); flushDwell();
+    var productMs=0, sectionMs=0, productsEngaged=0, sectionsEngaged=0;
+    dwellMap.forEach(function(s){
+      if(s.kind==='product'){productMs+=s.ms;if(s.ms>=3000)productsEngaged++;}
+      else {sectionMs+=s.ms;if(s.ms>=3000)sectionsEngaged++;}
+    });
+    if(chatOpenedAt){
+      ga('portfolio_chatty_session_end',{open_number:chatOpenCount,open_seconds:seconds(now()-chatOpenedAt),exit_while_open:'yes'});
+      chatOpenedAt=0;
+    }
+    ga('portfolio_session_summary', {
+      elapsed_seconds:seconds(now()-pageStarted),
+      active_seconds:seconds(activeMs),
+      max_scroll_percent:maxExact,
+      scroll_reversals:reversalCount,
+      products_engaged_3s:productsEngaged,
+      sections_engaged_3s:sectionsEngaged,
+      product_dwell_seconds:seconds(productMs),
+      section_dwell_seconds:seconds(sectionMs),
+      chatty_opens:chatOpenCount,
+      journey_steps:journey.length,
+      last_journey_step:journey.length ? journey[journey.length-1] : '',
+      viewport_type:viewportType(),
+      visit_number:visitCount
+    });
+  }
+  window.addEventListener('pagehide',sendSummary);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){flushDwell();if(intentTimer){clearTimeout(intentTimer);intentTimer=0;}}else refreshProduct(); });
 })();
 </script>
 </body>
