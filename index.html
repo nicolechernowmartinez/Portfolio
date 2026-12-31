@@ -148,6 +148,26 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 @media(max-width:1000px){.domain-layout{grid-template-columns:minmax(175px,.65fr) minmax(0,1.4fr);gap:20px}.domain-intro{grid-column:1/-1}.domain-more{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:10px}.domain-intro .h2 br{display:none}}
 @media(max-width:620px){.domain-layout{grid-template-columns:1fr}.domain-intro,.domain-center,.domain-domainlist{grid-column:1}.domain-intro{grid-row:1}.domain-domainlist{grid-row:2}.domain-center{grid-row:3}.domain-showcase{padding-block:92px 48px}.domain-panel-head h3{font-size:25px}.domain-reel-bottom .domain-note{font-size:9px}.domain-more{gap:8px 14px}.domain-windowbar{height:30px}.domain-reel-footer p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#domain-frame,.domain-progress::after{animation:none!important}.domain-sim-cursor,.domain-click-ring{display:none}}
+
+/* Keep the four-domain experience entirely within a desktop viewport. */
+@media(min-width:1001px){
+ .domain-showcase{min-height:calc(100svh - 94px);padding-block:24px 28px}
+ .domain-anchor{scroll-margin-top:0}
+ .domain-center{width:100%;max-width:clamp(300px,calc(146svh - 518px),935px);justify-self:center}
+ .domain-panel-head{margin-bottom:10px}
+ .domain-panel-head h3{font-size:clamp(25px,2.15vw,34px)}
+ .domain-reel-footer{min-height:62px;padding-block:9px}
+ .domain-reel-bottom{margin-top:8px}
+ .domain-viewport{aspect-ratio:1.46}
+}
+@media(min-width:1001px) and (max-height:740px){
+ .domain-showcase{padding-block:16px 18px}
+ .domain-intro .h2{font-size:clamp(40px,7.9svh,65px);margin:15px 0}
+ .domain-intro p{font-size:15px;line-height:1.42;margin-bottom:15px}
+ .domain-more{gap:7px;margin-top:15px}
+ .domain-tab{padding-block:8px}
+ .domain-tabs{gap:4px}
+}
 </style>
 </head>
 <body>
