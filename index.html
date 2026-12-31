@@ -111,6 +111,10 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 @media(max-width:620px){.domain-showcase{padding-block:94px 50px}.domain-layout{grid-template-columns:1fr;gap:20px}.domain-intro,.domain-domainlist,.domain-center{grid-column:1;grid-row:auto}.domain-domainlist{grid-row:2}.domain-center{grid-row:3}.domain-tabs{grid-template-columns:1fr 1fr;gap:5px}.domain-tabs:before{display:none}.domain-tab{gap:7px;padding:7px 4px}.domain-tab .num{width:33px;height:33px;font-size:11px}.domain-tab strong{font-size:12px}.domain-tab small,.domain-arrow{display:none}.domain-cards{gap:10px}.domain-card .domain-art{height:158px;padding:6px}.domain-card-copy{padding:11px}.domain-card-copy strong{font-size:13px}.domain-card-copy p{font-size:11px}.domain-screen-main{padding:5px;gap:4px}.domain-row{font-size:7.5px;padding:3px}.domain-row b{font-size:7px}.domain-screen-main h4{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.domain-motion,.domain-preview-cursor{display:none}.domain-screen *{animation:none!important}}
 
+#ncm-flight{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:32}
+.mark b.ncm-reforming{color:transparent!important;text-shadow:none}
+.mark b.ncm-landed{color:var(--mint);box-shadow:0 0 20px #a7f7dcad, inset 0 0 10px #a7f7dc30;border-color:#c4ffe5;text-shadow:0 0 8px #a7f7dc}
+@media(prefers-reduced-motion:reduce){#ncm-flight{display:none!important}}
 </style>
 </head>
 <body>
@@ -179,10 +183,42 @@ const heroMovie=document.getElementById('hero-movie');
 if(heroMovie&&!reduced){
  const hero=document.getElementById('welcome'),canvas=document.getElementById('kinetic-ncm'),ctx=canvas.getContext('2d'),btn=hero.querySelector('.reel-toggle');
  let visible=true,userPaused=false,raf=0,clock=0,last=0,w=0,hh=0,dpr=1;
+ const headerLogo=document.querySelector('.mark b');
+ const flight=document.createElement('canvas');flight.id='ncm-flight';flight.setAttribute('aria-hidden','true');document.body.appendChild(flight);
+ const fc=flight.getContext('2d');let fw=0,fh=0,shards=[],glyphSize=0;
  const palette=['#a7f7dc','#ff6c73','#51a6ff','#ffd080','#a8a2ff','#ff7b47','#46d8ff'];
  const rand=i=>{const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(n);};
  const clamp=(v)=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3),mix=(a,b,t)=>a+(b-a)*t;
- const resize=()=>{const b=hero.getBoundingClientRect();w=b.width;hh=b.height;dpr=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(hh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
+ const resize=()=>{const b=hero.getBoundingClientRect();w=b.width;hh=b.height;dpr=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(hh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ fw=window.innerWidth;fh=window.innerHeight;flight.width=Math.round(fw*dpr);flight.height=Math.round(fh*dpr);fc.setTransform(dpr,0,0,dpr,0,0);
+ // Sample the actual NCM letter silhouette; every fragment starts inside the lettering.
+ glyphSize=Math.min(w*.135,164);const source=document.createElement('canvas');source.width=Math.ceil(glyphSize*3.1);source.height=Math.ceil(glyphSize*1.55);const sc=source.getContext('2d',{willReadFrequently:true});sc.font='900 '+glyphSize+'px system-ui, sans-serif';sc.textAlign='center';sc.textBaseline='middle';sc.fillStyle='#fff';sc.fillText('NCM',source.width/2,source.height/2);const pixels=sc.getImageData(0,0,source.width,source.height).data;
+ shards=[];const step=Math.max(3,Math.round(glyphSize/22));for(let y=0;y<source.height;y+=step)for(let x=0;x<source.width;x+=step)if(pixels[(y*source.width+x)*4+3]>130){let i=shards.length,dx=x-source.width/2,dy=y-source.height/2,angle=Math.atan2(dy,dx)+(rand(i+5)-.5)*1.6,dist=(.09+rand(i+77)*.18)*Math.min(w,hh);shards.push({dx,dy,angle,dist,size:step*(.66+rand(i+13)*.65),lag:rand(i+35)*.2});}
+ };
+ function resetFlight(){fc.clearRect(0,0,fw,fh);headerLogo.classList.remove('ncm-reforming','ncm-landed');}
+ function shatterAndReform(phase,cx,cy,color,cut){
+   const hb=hero.getBoundingClientRect(),tb=headerLogo.getBoundingClientRect();const ox=hb.left+cx,oy=hb.top+cy,tx=tb.left+tb.width*.5,ty=tb.top+tb.height*.5;
+   const u=phase-.82,burst=.48,gather=.89,landing=burst+gather;
+   const mint='#a7f7dc',targetScale=parseFloat(getComputedStyle(headerLogo).fontSize)/glyphSize;
+   headerLogo.classList.toggle('ncm-reforming',u<landing);
+   headerLogo.classList.toggle('ncm-landed',u>=landing);
+   if(u>=landing)return;
+   // A quick expanding shock ring, then the original letter-shaped pieces accelerate toward the nav.
+   if(u<.32){const p=ease(u/.32);fc.strokeStyle=color;fc.globalAlpha=(1-p)*.5;fc.lineWidth=2;fc.beginPath();fc.ellipse(ox,oy,glyphSize*(.95+p*1.4),glyphSize*(.39+p*.7),0,0,Math.PI*2);fc.stroke();fc.globalAlpha=1;}
+   for(let i=0;i<shards.length;i++){
+     const a=shards[i],sx=ox+a.dx,sy=oy+a.dy,ex=sx+Math.cos(a.angle)*a.dist,ey=sy+Math.sin(a.angle)*a.dist*.75;
+     let x,y,size,alpha,col;
+     if(u<burst){const p=ease(u/burst);x=mix(sx,ex,p);y=mix(sy,ey,p);size=a.size*(1-p*.23);alpha=.98;col=u<.045?color:palette[(i+cut)%palette.length];}
+     else{const q=clamp((u-burst-a.lag*.5)/(gather-a.lag*.5)),p=q*q*(3-2*q);
+       const endX=tx+a.dx*targetScale*.88,endY=ty+a.dy*targetScale;
+       const bend=Math.sin(Math.PI*p);x=mix(ex,endX,p)+bend*(rand(i+94)-.5)*w*.14;y=mix(ey,endY,p)-bend*hh*.19;
+       size=mix(a.size*.77,Math.max(.55,a.size*targetScale),p);alpha=mix(.92,1,p);col=p>.55?mint:palette[(i+cut)%palette.length];
+       if(p>.13&&p<.75&&i%7===0){fc.strokeStyle=col;fc.globalAlpha=.21;fc.lineWidth=Math.max(1,size*.3);fc.beginPath();fc.moveTo(x+(ex-endX)*.026,y+(ey-endY)*.026);fc.lineTo(x,y);fc.stroke();}
+     }
+     fc.globalAlpha=alpha;fc.fillStyle=col;fc.fillRect(x-size*.5,y-size*.5,size,size*.8);
+   }
+   fc.globalAlpha=1;
+ }
  resize();window.addEventListener('resize',resize,{passive:true});
  function mark(x,y,s,rotation,alpha,color,blur=0){
   if(alpha<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(s,s);ctx.globalAlpha=clamp(alpha);ctx.font='900 '+Math.min(w*.135,164)+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowBlur=blur;ctx.shadowColor=color;ctx.fillStyle=color;ctx.fillText('NCM',0,0);ctx.restore();
@@ -191,35 +227,27 @@ if(heroMovie&&!reduced){
    raf=0;if(!visible||document.hidden||userPaused)return;
    clock+=last?Math.min(45,now-last)/1000:0;last=now;
    const t=heroMovie.readyState>=2&&!heroMovie.paused?heroMovie.currentTime:clock%8.75;
-   ctx.clearRect(0,0,w,hh);
+   ctx.clearRect(0,0,w,hh);fc.clearRect(0,0,fw,fh);
    const mobile=w<700, cx=w*(mobile?.72:.76),cy=hh*(mobile?.28:.46);
    const cut=Math.floor(t/1.25),within=t%1.25,color=palette[cut%palette.length];
    // Soft color wash and fast travelling light streaks link every shot, without strobing.
    if(within<.35){let a=Math.sin(Math.PI*within/.35)*.2;const grad=ctx.createRadialGradient(w*.86,hh*.48,0,w*.86,hh*.48,w*.6);grad.addColorStop(0,color);grad.addColorStop(1,'transparent');ctx.globalAlpha=a;ctx.fillStyle=grad;ctx.fillRect(w*.35,0,w*.65,hh);ctx.globalAlpha=1;}
-   let phase=t%4.375, isBurst=t>=4.375;
-   if(phase<.35){const q=ease(phase/.35);mark(cx,cy,mix(.14,1.05,q),mix(-.26,0,q),q*.94,color,22*(1-q));}
-   else if(phase<.82){const q=(phase-.35)/.47;mark(cx,cy,1+.07*Math.sin(q*Math.PI),0,.94,color,8);}
-   else if(phase<1.47){
-     const q=clamp((phase-.82)/.65);
-     if(!isBurst){
-       const target=document.querySelector('.mark b').getBoundingClientRect(),hb=hero.getBoundingClientRect(),tx=target.left+target.width/2-hb.left,ty=target.top+target.height/2-hb.top;
-       const p=ease(q);for(let k=6;k>=0;k--){let f=clamp(p-k*.036);let x=mix(cx,tx,f),y=mix(cy,ty,f)-Math.sin(Math.PI*f)*hh*.13;mark(x,y,mix(1,.085,f),-.23*f,(1-q*.35)*(k===0?.95:.10),k===0?color:palette[(k+cut)%palette.length],k?7:0);}
-     }else{mark(cx+(q*q)*w*.15,cy-q*hh*.06,1+q*.25,q*.3,(1-q)*.8,color,10);}
-   }
+   const phase=t%4.375;
+   if(phase<.35){const q=ease(phase/.35);mark(cx,cy,mix(.14,1,q),mix(-.26,0,q),q*.96,color,22*(1-q));}
+   else if(phase<.82){const q=(phase-.35)/.47;mark(cx,cy,1+.035*Math.sin(q*Math.PI),0,.98,color,8);}
+   if(phase>=.82&&phase<2.45&&hero.getBoundingClientRect().top>-hh*.38){shatterAndReform(phase,cx,cy,color,cut);}
+   else{headerLogo.classList.remove('ncm-reforming','ncm-landed');}
    // A second, compact whip-pan mark between the principal logo hits.
    if(phase>2.48&&phase<3.36){
       const q=(phase-2.48)/.88,alpha=Math.sin(Math.PI*q)*.85;
       const x=mix(w*1.05,cx-.08*w,ease(q)),y=cy+Math.sin(q*Math.PI)*hh*.13;
       for(let k=4;k>=0;k--){mark(x+k*w*.018,y+k*5,.48+.56*Math.sin(Math.PI*q),-.36+q*.68,alpha*(k===0?1:.13),palette[(cut+k+1)%palette.length],k?6:0);}
    }
-   // Two spatial debris explosions: each piece travels outward with simulated perspective.
-   let blast=isBurst?phase-.84:phase-1.04;
-   if(blast>=0&&blast<1.22){let p=blast/1.22;for(let i=0;i<76;i++){let ang=rand(i+17)*Math.PI*2,dist=(.12+rand(i+95)*.6)*w*(1-Math.pow(1-p,2));let ox=isBurst?cx:w*.66,oy=isBurst?cy:hh*.34;let x=ox+Math.cos(ang)*dist,y=oy+Math.sin(ang)*dist*.65;let s=(2+rand(i+5)*9)*(1-p*.85);ctx.save();ctx.translate(x,y);ctx.rotate(ang+p*4);ctx.globalAlpha=(1-p)*(isBurst?.8:.46);ctx.fillStyle=palette[(i+cut)%palette.length];ctx.fillRect(-s*.5,-s*.5,s*(1+3*p),s*.5);ctx.restore();}}
    // Tiny fast diagonal streaks at the shot boundaries.
    if(within<.26){let p=within/.26;for(let i=0;i<12;i++){let x=w*(.49+rand(i+cut*19)*.63)-p*w*.15,y=hh*(.16+rand(i+70)*.62);ctx.strokeStyle=palette[(cut+i)%palette.length];ctx.globalAlpha=Math.sin(Math.PI*p)*.22;ctx.lineWidth=1+rand(i)*2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*.07,y-18);ctx.stroke();}ctx.globalAlpha=1;}
    raf=requestAnimationFrame(draw);
  }
- const sync=()=>{if(visible&&!document.hidden&&!userPaused){heroMovie.play().catch(()=>{});if(!raf){last=0;raf=requestAnimationFrame(draw);}}else{heroMovie.pause();if(raf)cancelAnimationFrame(raf);raf=0;last=0;}};
+ const sync=()=>{if(visible&&!document.hidden&&!userPaused){heroMovie.play().catch(()=>{});if(!raf){last=0;raf=requestAnimationFrame(draw);}}else{heroMovie.pause();if(raf)cancelAnimationFrame(raf);raf=0;last=0;resetFlight();}};
  btn.addEventListener('click',()=>{userPaused=!userPaused;btn.setAttribute('aria-pressed',String(userPaused));btn.setAttribute('aria-label',userPaused?'Play background motion':'Pause background motion');btn.textContent=userPaused?'▶ Play motion':'❚❚ Pause motion';if(userPaused)ctx.clearRect(0,0,w,hh);sync();});
  if('IntersectionObserver'in window){new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync();},{threshold:.12}).observe(hero);}
  document.addEventListener('visibilitychange',sync);sync();
