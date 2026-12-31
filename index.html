@@ -64,11 +64,58 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 @media(max-width:700px){.hero-reel{opacity:.48}.reel-toggle{top:78px;font-size:10px}#kinetic-ncm{opacity:.7}}
 @media(prefers-reduced-motion:reduce){#kinetic-ncm,.reel-toggle{display:none!important}}
 
+
+/* Industry explorer: bright, lightweight product motion previews. */
+.domain-showcase{--domain-color:#096c9a;--domain-light:#e1f0f7;--domain-bg:#e9f2f2;background:radial-gradient(ellipse at 65% 15%,#fff 0%,transparent 60%),var(--domain-bg);color:#14282d;min-height:88svh;transition:background .5s ease;padding-block:112px 76px}
+.domain-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.55fr) minmax(220px,.78fr);gap:clamp(24px,2.7vw,56px);align-items:center;width:100%}
+.domain-intro .eyebrow{color:var(--domain-color);font-size:11px}.domain-intro .eyebrow::before{background:var(--domain-color);box-shadow:none}
+.domain-intro .h2{font-size:clamp(42px,4.3vw,85px);letter-spacing:-.065em;line-height:.96;margin:22px 0}
+.domain-intro p{font-size:clamp(15px,1.15vw,20px);line-height:1.57;color:#435f65;max-width:440px}
+.domain-intro .domain-instruction{font-size:14px;margin:20px 0 15px;font-weight:600;color:#355058}
+.domain-all{display:inline-flex;align-items:center;font-size:13px;font-weight:750;color:var(--domain-color);border-bottom:1px solid currentColor;padding-bottom:3px}
+.domain-center{min-width:0}.domain-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 20px}
+.domain-panel-head h3{font-size:clamp(25px,2.35vw,40px);letter-spacing:-.04em;margin:0 0 5px}.domain-panel-head p{font-size:14px;color:#53676b;margin:0}
+.domain-motion{flex-shrink:0;border:1px solid #142b3b40;border-radius:50%;background:#fff;color:#244552;width:37px;height:37px;cursor:pointer;display:grid;place-items:center;font-size:13px}
+.domain-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.domain-card{overflow:hidden;border:1px solid #c6d9df;border-radius:18px;min-width:0;background:#fff;color:#102d35;box-shadow:0 15px 35px #15354912;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.domain-card:hover,.domain-card:focus-visible{transform:translateY(-5px);border-color:var(--domain-color);outline:2px solid transparent;box-shadow:0 15px 35px #15354926}
+.domain-card:focus-visible{outline:2px solid var(--domain-color);outline-offset:3px}
+.domain-card .domain-art{height:clamp(160px,17vw,246px);background:linear-gradient(135deg,var(--card-light),#fff);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:11px}
+.domain-card-copy{padding:15px;flex:1;display:flex;flex-direction:column;gap:5px}.domain-card-copy strong{font-size:15px;line-height:1.3;letter-spacing:-.015em}.domain-card-copy p{font-size:12px;color:#53676b;line-height:1.45;margin:0}.domain-card-copy span{font-size:12px;font-weight:750;color:var(--card-accent);margin-top:auto;padding-top:8px}
+.domain-note{font-size:10px;color:#60777a;margin-top:12px;letter-spacing:.015em}
+.domain-tabs{display:grid;position:relative;gap:8px}.domain-tabs::before{content:"";position:absolute;top:28px;bottom:28px;left:22px;width:1px;background:#9ab9c3}
+.domain-tab{display:flex;align-items:center;gap:12px;width:100%;padding:12px 6px 12px 0;border:1px solid transparent;border-radius:12px;cursor:pointer;background:transparent;text-align:left;font:inherit;color:#1c353d;position:relative}
+.domain-tab .num{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #93aeb8;border-radius:50%;background:#f4fafb;color:#355664;font-size:13px;font-weight:650;position:relative}
+.domain-tab strong{display:block;font-size:clamp(14px,1.15vw,18px);line-height:1.25;letter-spacing:-.015em}.domain-tab small{display:block;font-size:11px;color:#5d737a;line-height:1.4;margin-top:4px}.domain-arrow{margin-left:auto;flex-shrink:0;opacity:0;font-size:15px;color:var(--domain-color)}
+.domain-tab[aria-selected=true]{background:#ffffff9e;border-color:#b9d2d7;padding-right:8px}.domain-tab[aria-selected=true] .num{background:var(--domain-color);color:#fff;border-color:var(--domain-color);box-shadow:0 0 0 4px var(--domain-light)}.domain-tab[aria-selected=true] strong{color:var(--domain-color)}.domain-tab[aria-selected=true] .domain-arrow,.domain-tab:hover .domain-arrow{opacity:1}.domain-tab:focus-visible{outline:2px solid var(--domain-color);outline-offset:3px}
+.domain-screen{width:100%;height:100%;background:#fff;border-radius:10px;border:1px solid #b8ccd6;box-shadow:0 8px 24px #20374825;overflow:hidden;position:relative;font:9px/1.35 system-ui,sans-serif;transform-origin:center;isolation:isolate}
+.domain-screen-top{height:26px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #e2e9ed;background:#f8fafb;padding:0 7px;font-weight:750;color:var(--card-accent);white-space:nowrap;overflow:hidden}.domain-screen-top i{width:5px;height:5px;border-radius:50%;background:var(--card-accent);opacity:.7;flex-shrink:0}.domain-screen-top b{overflow:hidden;text-overflow:ellipsis}
+.domain-screen-main{padding:9px;display:flex;flex-direction:column;gap:7px;height:calc(100% - 26px);overflow:hidden;background:linear-gradient(145deg,#fff,var(--card-light))}
+.domain-screen-main h4{font-size:11px;color:#173541;margin:0;font-weight:750}
+.domain-row{position:relative;display:flex;align-items:center;gap:5px;justify-content:space-between;font-size:8.5px;min-height:20px;padding:4px 6px;border:1px solid #d8e4e9;background:#fff;border-radius:5px;color:#264852;white-space:nowrap;overflow:hidden;animation:domainRow 4.8s infinite;animation-delay:calc(var(--i,0)*.65s)}.domain-row b{font-size:8px;color:var(--card-accent);font-weight:700;white-space:nowrap}.domain-row .badge-mini{background:var(--card-light);color:var(--card-accent);padding:2px 4px;border-radius:5px;font-weight:700}
+.domain-chat{border-radius:7px;background:#fff;border:1px solid #dce6ea;padding:6px 8px;max-width:93%;line-height:1.4;animation:domainReveal 5.5s infinite;animation-delay:calc(var(--i,0)*.55s);font-size:9px}.domain-chat.user{background:var(--card-accent);color:white;align-self:flex-end;border-color:transparent}
+.domain-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.domain-flow i{display:grid;place-items:center;padding:7px 1px;background:white;border:1px solid #c9dbe3;border-radius:5px;color:#34535d;font-style:normal;text-align:center;font-size:8px;animation:domainStep 4.8s infinite;animation-delay:calc(var(--i,0)*.8s)}
+.domain-bar{display:flex;align-items:flex-end;gap:5px;height:48px;padding:4px 0 0;flex-shrink:0}.domain-bar i{width:14%;flex:1;height:var(--height);background:var(--card-accent);opacity:.74;transform-origin:bottom;animation:domainBar 4.8s infinite;animation-delay:calc(var(--i,0)*.11s);border-radius:3px 3px 0 0}
+.domain-calendar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.domain-calendar i{font-style:normal;text-align:center;background:white;color:#526974;padding:3px;border-radius:4px;border:1px solid #d9e5eb;font-size:8px}.domain-calendar i.on{background:var(--card-accent);color:white;animation:domainPulse 3.8s infinite}
+.domain-preview-cursor{position:absolute;z-index:2;left:68%;top:74%;width:14px;height:19px;filter:drop-shadow(0 2px 2px #0004);background:#173341;clip-path:polygon(0 0,100% 70%,56% 72%,39% 100%);animation:domainPointer 5s infinite;pointer-events:none}
+@keyframes domainRow{0%,100%{transform:translateX(0);box-shadow:none}22%{transform:translateX(3px);border-color:var(--card-accent);box-shadow:-3px 0 var(--card-accent)}50%{transform:translateX(0)}}
+@keyframes domainStep{0%,100%{background:#fff;color:#34535d}22%,35%{background:var(--card-accent);color:#fff}}
+@keyframes domainReveal{0%{opacity:.3;transform:translateY(6px)}16%,88%{opacity:1;transform:translateY(0)}100%{opacity:.3}}
+@keyframes domainBar{0%,100%{transform:scaleY(.5)}35%,80%{transform:scaleY(1)}}
+@keyframes domainPulse{0%,100%{transform:scale(1)}50%{transform:scale(.87);opacity:.75}}
+@keyframes domainPointer{0%,100%{transform:translate(0,0)}25%{transform:translate(-48px,-20px)}48%{transform:translate(-20px,-53px)}70%{transform:translate(12px,-12px)}}
+.domain-card{animation:domainEnter .4s both;animation-delay:var(--delay,0s)}@keyframes domainEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.domain-showcase:not(.domain-visible) .domain-screen *,.domain-showcase.domain-paused .domain-screen *{animation-play-state:paused!important}
+@media(max-width:1200px){.domain-layout{grid-template-columns:minmax(190px,.75fr) minmax(0,1.55fr) minmax(185px,.78fr);gap:24px}.domain-cards{gap:10px}.domain-card-copy{padding:12px}.domain-card .domain-art{height:175px}.domain-screen-main{padding:7px;gap:5px}}
+@media(max-width:1000px){.domain-layout{grid-template-columns:1fr 1.5fr;gap:22px}.domain-intro{grid-column:1/-1}.domain-intro .h2 br{display:none}.domain-intro .h2{margin:12px 0}.domain-intro p{max-width:680px;margin-bottom:10px}.domain-instruction{display:none}.domain-domainlist{grid-column:1;grid-row:2}.domain-center{grid-column:2;grid-row:2}.domain-card .domain-art{height:190px}}
+@media(max-width:620px){.domain-showcase{padding-block:94px 50px}.domain-layout{grid-template-columns:1fr;gap:20px}.domain-intro,.domain-domainlist,.domain-center{grid-column:1;grid-row:auto}.domain-domainlist{grid-row:2}.domain-center{grid-row:3}.domain-tabs{grid-template-columns:1fr 1fr;gap:5px}.domain-tabs:before{display:none}.domain-tab{gap:7px;padding:7px 4px}.domain-tab .num{width:33px;height:33px;font-size:11px}.domain-tab strong{font-size:12px}.domain-tab small,.domain-arrow{display:none}.domain-cards{gap:10px}.domain-card .domain-art{height:158px;padding:6px}.domain-card-copy{padding:11px}.domain-card-copy strong{font-size:13px}.domain-card-copy p{font-size:11px}.domain-screen-main{padding:5px;gap:4px}.domain-row{font-size:7.5px;padding:3px}.domain-row b{font-size:7px}.domain-screen-main h4{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.domain-motion,.domain-preview-cursor{display:none}.domain-screen *{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
-<header class="top"><a class="mark" href="#welcome" aria-label="Nicole Chernow-Martinez home"><b>NCM</b><span>Nicole Chernow-Martinez</span></a><nav class="nav" aria-label="Main navigation"><a href="#story">About</a><a href="#live-work">Live work</a><a href="#leadership-approach">Approach</a><a href="#connect">Contact</a></nav><a class="reach" href="full-portfolio.html">Full portfolio ↗</a></header>
+<header class="top"><a class="mark" href="#welcome" aria-label="Nicole Chernow-Martinez home"><b>NCM</b><span>Nicole Chernow-Martinez</span></a><nav class="nav" aria-label="Main navigation"><a href="#story">About</a><a href="#live-work">Live work</a><a href="#leadership-approach">Domains</a><a href="#connect">Contact</a></nav><a class="reach" href="full-portfolio.html">Full portfolio ↗</a></header>
 <main>
 <section class="scene hero" id="welcome" aria-labelledby="hero-title">
 <div class="hero-media" aria-hidden="true"></div><canvas id="flow" aria-hidden="true"></canvas><div class="hero-reel" aria-hidden="true"><video id="hero-movie" src="ncm-cinematic-v2.mp4" poster="ncm-reel-v2.webp" muted loop playsinline preload="auto" aria-hidden="true"></video><div class="reel-caption">Illustrative cinematic reel</div></div><canvas id="kinetic-ncm" aria-hidden="true"></canvas><button type="button" class="reel-toggle" aria-pressed="false" aria-label="Pause background motion">❚❚ Pause motion</button>
@@ -97,12 +144,15 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 </article></div>
 <a class="pill outline" style="align-self:flex-start;font-size:12px;padding:12px 18px;" href="full-portfolio.html#portfolio">View complete product portfolio ↗</a>
 </section>
-<section class="scene scene-impact" id="leadership-approach"><div class="impact-layout"><div class="impact-text" data-reveal><div class="eyebrow">How I work</div><h2 class="h2">From the ask<br>to the impact.</h2><p>Technology is never the starting point. The opportunity is. I create the bridge between what customers need, what the enterprise can deliver, and what success looks like.</p></div><div class="process" data-reveal>
-<div class="stage"><span class="num">01</span><div><h3>Discover</h3><p>Listen to customers and teams. Understand the friction, evidence and opportunity.</p></div></div>
-<div class="stage"><span class="num">02</span><div><h3>Design</h3><p>Make the workflow clear, test it quickly and create a shared vision.</p></div></div>
-<div class="stage"><span class="num">03</span><div><h3>Deliver</h3><p>Ship capabilities with the right guardrails, collaboration and operational ownership.</p></div></div>
-<div class="stage"><span class="num">04</span><div><h3>Measure</h3><p>Connect product outcomes to business value and keep improving.</p></div></div>
-</div></div></section>
+<section class="scene scene-impact domain-showcase" id="leadership-approach" aria-labelledby="domain-heading"><div class="domain-layout" data-reveal>
+<div class="domain-intro"><div class="eyebrow">Industry experience</div><h2 class="h2" id="domain-heading">From the ask<br>to the impact.</h2><p>One product mindset, many industries. I connect customer needs with practical, working solutions.</p><p class="domain-instruction">Choose a domain to explore two examples.</p><a class="domain-all" href="full-portfolio.html#portfolio">See all products ↗</a></div>
+<div class="domain-center" id="domain-panel" role="tabpanel" aria-labelledby="domain-tab-0" tabindex="0"><div class="domain-panel-head"><div><h3 id="domain-title">Banking</h3><p id="domain-description">Better financial experiences, with responsible AI.</p></div><button type="button" id="domain-motion" class="domain-motion" aria-pressed="false" aria-label="Pause preview animation">❚❚</button></div><div class="domain-cards" id="domain-cards"></div><div class="domain-note">Animated workflow previews · illustrative data</div></div>
+<div class="domain-domainlist"><div class="domain-tabs" role="tablist" aria-label="Explore industries" aria-orientation="vertical">
+<button id="domain-tab-0" class="domain-tab" type="button" role="tab" aria-selected="true" aria-controls="domain-panel" tabindex="0" data-domain="0"><span class="num">01</span><span><strong>Banking</strong><small>Banking, lending & payments</small></span><span class="domain-arrow">↗</span></button>
+<button id="domain-tab-1" class="domain-tab" type="button" role="tab" aria-selected="false" aria-controls="domain-panel" tabindex="-1" data-domain="1"><span class="num">02</span><span><strong>Product Management</strong><small>Strategy, growth & execution</small></span><span class="domain-arrow">↗</span></button>
+<button id="domain-tab-2" class="domain-tab" type="button" role="tab" aria-selected="false" aria-controls="domain-panel" tabindex="-1" data-domain="2"><span class="num">03</span><span><strong>Event Planning</strong><small>Coordination & follow-through</small></span><span class="domain-arrow">↗</span></button>
+<button id="domain-tab-3" class="domain-tab" type="button" role="tab" aria-selected="false" aria-controls="domain-panel" tabindex="-1" data-domain="3"><span class="num">04</span><span><strong>Service Industry</strong><small>Intake, service & customer care</small></span><span class="domain-arrow">↗</span></button>
+</div></div></div></section>
 <section class="scene contact" id="connect"><div data-reveal><div class="eyebrow intro-kicker">Let's connect</div><h2>Let's build<br>something that matters.</h2><p>Interested in product leadership, AI-enabled platforms, digital banking or regulated technology? I'd love to talk.</p><div class="contact-actions"><a class="pill" href="mailto:nicolechernowmartinez@gmail.com">Email Nicole ↗</a><a class="pill outline" href="https://www.linkedin.com/in/nicolechernowmartinez/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill outline" href="https://www.agenticsgrowthlab.com/" target="_blank" rel="noopener">Agentics Growth Lab ↗</a></div></div><div class="credits">© 2026 Nicole Chernow-Martinez · <a href="full-portfolio.html">Full portfolio ↗</a></div></section>
 </main>
 <button id="chatty" class="chatty" type="button" aria-label="Meet my portfolio guide" aria-expanded="false" aria-controls="chatty-panel"><span>NCM</span><video id="chatty-video" src="hf_20261230_205342_96a963a0-4be7-4a88-8aa7-f599ec915351.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></button>
@@ -780,5 +830,45 @@ const navLinks=[...document.querySelectorAll('.nav a')];if('IntersectionObserver
   document.addEventListener('click',burstConfettiFromClick,true);
 })();
 </script>
+
+<script>
+(()=>{'use strict';
+const section=document.getElementById('leadership-approach'), center=document.getElementById('domain-panel'), cards=document.getElementById('domain-cards'), tabs=[...section.querySelectorAll('.domain-tab')], pause=document.getElementById('domain-motion');
+const row=(label,status,i=0)=>'<div class="domain-row" style="--i:'+i+'"><span>'+label+'</span><b class="badge-mini">'+status+'</b></div>';
+const chat=(text,i,user=false)=>'<div class="domain-chat'+(user?' user':'')+'" style="--i:'+i+'">'+text+'</div>';
+const flow=(steps)=>'<div class="domain-flow">'+steps.map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>';
+const bars=(heights)=>'<div class="domain-bar">'+heights.map((x,i)=>'<i style="--i:'+i+';--height:'+x+'%"></i>').join('')+'</div>';
+const cal=()=>'<div class="domain-calendar">'+Array.from({length:15},(_,i)=>'<i class="'+([3,7,11].includes(i)?'on':'')+'">'+(i+1)+'</i>').join('')+'</div>';
+const domains=[
+ {name:'Banking',id:'banking',desc:'Better financial experiences, with responsible AI.',color:'#096c9a',light:'#e1f0f7',bg:'#e6f1f5',apps:[
+ {name:'Ask My Bank',key:'ask_my_bank',desc:'Conversational banking and investment discovery.',url:'https://ask-my-bank.vercel.app/',action:'Try Ask My Bank ↗',color:'#087b9d',light:'#e0f4f8',heading:'Your banking assistant',view:chat('How can I compare savings options?',0,true)+chat('Let’s explore savings products and your goals.',1)+row('Compare options','Explore',2)+row('Next step','Review',3)},
+ {name:'Payments Operations',key:'payments_operations',desc:'AI-guided payment operations and human review.',url:'https://agentic-incident-lab.vercel.app/?workspace=platform&rail=ach&scenario=healthy',action:'Try Payments Operations ↗',color:'#2159a4',light:'#e8effc',heading:'Payment rail monitoring',view:row('ACH','Monitor',0)+row('FedNow · RTP','Review',1)+flow(['Evidence','Risk','Approval'])+row('SME decision','Human review',2)}]},
+ {name:'Product Management',id:'product_management',desc:'From product signals to decisions and measurable outcomes.',color:'#7a439e',light:'#f1e6fb',bg:'#f0eaf8',apps:[
+ {name:'Product Growth Intelligence',key:'product_growth',desc:'Connect product health, growth signals and priorities.',url:'https://product-growth.vercel.app/?ref=demo',action:'Try Growth Intelligence ↗',color:'#7041b2',light:'#f0e8fb',heading:'Product health signals',view:bars([42,62,53,70,85,61,94])+row('Adoption & engagement','Inspect',1)+row('Growth opportunities','Prioritize',2)},
+ {name:'Product Second Brain',key:'product_second_brain',desc:'Organize product knowledge and turn ideas into decisions.',url:'https://product-second-brain.vercel.app/',action:'Try Product Second Brain ↗',color:'#206c9d',light:'#e0eff9',heading:'Product knowledge workspace',view:row('Customer insights','Capture',0)+row('Research & ideas','Connect',1)+flow(['Context','Explore','Decide'])+row('Decision notes','Organize',2)}]},
+ {name:'Event Planning',id:'event_planning',desc:'An integrated event lifecycle, from preparation to follow-through.',color:'#b4522b',light:'#fce9dc',bg:'#f8ede3',apps:[
+ {name:'EventIQ · Event planning',key:'eventiq_planning',desc:'Create agendas, coordinate attendees and organize event preparation.',url:'https://eventiq.agenticsgrowthlab.com/',action:'Explore EventIQ ↗',color:'#bd542d',light:'#fbded0',heading:'Event planning workspace',view:cal()+row('Agenda preparation','Plan',0)+row('Attendee coordination','Invite',1)},
+ {name:'EventIQ · Meeting follow-up',key:'eventiq_follow_up',desc:'Bring meeting documents, decisions and action items together.',url:'https://eventiq.agenticsgrowthlab.com/',action:'Explore EventIQ ↗',color:'#94621b',light:'#fff1d6',heading:'Meeting follow-through',view:row('Meeting documents','Ready',0)+row('Decisions','Capture',1)+row('Action items','Assign',2)+flow(['Owner','Due date','Follow-up'])}]},
+ {name:'Service Industry',id:'service_industry',desc:'Reduce customer friction from first contact to service delivery.',color:'#087e64',light:'#dff5ec',bg:'#e5f3eb',apps:[
+ {name:'Six Sigma HVAC Demo',key:'sixsigma_hvac',desc:'AI receptionist and service request intake for HVAC.',url:'https://agl-sixsigma-hvac-demo.vercel.app/',action:'Explore HVAC demo ↗',color:'#087c65',light:'#def5eb',heading:'Service request intake',view:chat('I need my AC checked.',0,true)+chat('Let’s collect your service details.',1)+flow(['Request','Details','Route'])+row('Service inquiry','Captured',2)},
+ {name:'Pool AI Demo Studio',key:'pool_ai_studio',desc:'Explore AI-enabled pool service customer journeys.',url:'https://agl-pool-ai-demo-studio.vercel.app/',action:'Explore Pool AI demo ↗',color:'#0878b8',light:'#dff1fb',heading:'Pool service journey',view:row('Customer question','Intake',0)+row('Service options','Explore',1)+flow(['Request','Service','Follow-up'])+row('Next action','Coordinate',2)}]}
+];
+const track=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,{source:'cinematic_home',page_path:location.pathname,...params});}catch(_){}};
+let selected=0,visible=false,seen=new Set(),paused=false;
+function impression(){if(visible&&!seen.has(selected)){seen.add(selected);track('portfolio_domain_view',{domain:domains[selected].id});}}
+function select(i,manual=false){selected=i;const d=domains[i];section.style.setProperty('--domain-color',d.color);section.style.setProperty('--domain-light',d.light);section.style.setProperty('--domain-bg',d.bg);
+ tabs.forEach((tab,k)=>{tab.setAttribute('aria-selected',k===i?'true':'false');tab.tabIndex=k===i?0:-1;});center.setAttribute('aria-labelledby',tabs[i].id);
+ document.getElementById('domain-title').textContent=d.name;document.getElementById('domain-description').textContent=d.desc;
+ cards.innerHTML=d.apps.map((a,k)=>'<a class="domain-card" href="'+a.url+'" target="_blank" rel="noopener noreferrer" data-app="'+a.key+'" data-name="'+a.name+'" style="--card-accent:'+a.color+';--card-light:'+a.light+';--delay:'+(k*.07)+'s"><div class="domain-art" aria-hidden="true"><div class="domain-screen"><div class="domain-screen-top"><i></i><i></i><i></i><b>'+a.name+'</b></div><div class="domain-screen-main"><h4>'+a.heading+'</h4>'+a.view+'</div><span class="domain-preview-cursor"></span></div></div><div class="domain-card-copy"><strong>'+a.name+'</strong><p>'+a.desc+'</p><span>'+a.action+'</span></div></a>').join('');
+ if(manual)track('portfolio_domain_select',{domain:d.id,domain_name:d.name});impression();
+}
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i,true));tab.addEventListener('keydown',e=>{const n=['ArrowDown','ArrowRight'].includes(e.key)?(i+1)%tabs.length:['ArrowUp','ArrowLeft'].includes(e.key)?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n>=0){e.preventDefault();select(n,true);tabs[n].focus();}});});
+cards.addEventListener('click',e=>{const a=e.target.closest('.domain-card');if(a)track('portfolio_domain_demo_open',{domain:domains[selected].id,product_name:a.dataset.name,product_id:a.dataset.app});});
+pause.addEventListener('click',()=>{paused=!paused;section.classList.toggle('domain-paused',paused);pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Play preview animation':'Pause preview animation');pause.textContent=paused?'▶':'❚❚';});
+select(0);
+if('IntersectionObserver'in window){new IntersectionObserver(e=>{visible=e[0].isIntersecting;section.classList.toggle('domain-visible',visible);impression();},{threshold:.15}).observe(section);}else{visible=true;section.classList.add('domain-visible');impression();}
+})();
+</script>
+
 </body>
 </html>
