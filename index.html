@@ -428,6 +428,30 @@ body.resume-modal-open{overflow:hidden}
 @media(max-width:360px){.hero .actions .pill{padding:10px 13px;font-size:12px}.vision-heading .h2{font-size:35px}.vision-phases button{padding:6px 9px}}
 </style>
 <style>.cursor.touch{width:13px;height:13px;box-shadow:0 0 13px var(--cursor-glow),0 0 0 2px var(--cursor-ring);}</style>
+<style id="mobile-viewport-lock">
+/* Keep the mobile document inside the viewport without disabling vertical scrolling or pinch zoom. */
+@media (max-width:760px), (max-width:1100px) and (pointer:coarse){
+ html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+ body,main{min-width:0}
+ main{width:100%;max-width:100%;overflow-x:hidden}
+ @supports (overflow:clip){
+  body,main{overflow-x:clip;overflow-y:visible}
+ }
+ main>section{width:100%;max-width:100%;min-width:0}
+ .top{max-width:100%}
+ .nav{min-width:0}
+ .hero-content,.hero-pm-phone,.intro-grid,.domain-layout,.vision-wrap,.publication-grid{min-width:0;max-width:100%}
+ .intro-grid>*,.domain-layout>*,.vision-grid>*,.publication-grid>*{min-width:0}
+ #ncm-flight{width:100%;max-width:100%}
+ .hero-highlights,.highlight-viewport{min-width:0;max-width:100%;overscroll-behavior-x:contain}
+ .highlight-viewport{touch-action:pan-y pinch-zoom}
+ .hero-highlights[data-paused=true] .highlight-viewport{touch-action:pan-x pan-y pinch-zoom}
+ #resume-dialog{max-width:100%}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .highlight-viewport{touch-action:pan-x pan-y pinch-zoom}
+}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
