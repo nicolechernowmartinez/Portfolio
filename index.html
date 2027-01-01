@@ -277,24 +277,34 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 </style>
 
 <style id="resume-dialog-style">
-#resume-dialog{position:fixed;inset:0;margin:auto;width:min(1320px,94vw);height:min(92dvh,1050px);max-width:none;max-height:none;padding:0;border:1px solid #89e9cf65;border-radius:22px;background:#101a29;color:#eef7f5;box-shadow:0 35px 100px #000b;overflow:hidden;z-index:2147483000}
+#resume-dialog{position:fixed;inset:0;margin:auto;width:min(1050px,92vw);height:min(90dvh,1020px);max-width:none;max-height:none;padding:0;border:1px solid #89e9cf65;border-radius:22px;background:#0d1825;color:#eef7f5;box-shadow:0 35px 100px #000b;overflow:hidden;z-index:2147483000}
 #resume-dialog::backdrop{background:#050a13c9;backdrop-filter:blur(9px)}
 #resume-dialog[open]{display:flex;flex-direction:column;animation:resume-open .28s cubic-bezier(.2,.75,.2,1) both}
 @keyframes resume-open{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-.resume-modal-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:16px 22px;background:linear-gradient(115deg,#152a38,#101a29 65%);border-bottom:1px solid #8199a53b;gap:20px}
+.resume-modal-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:20px 26px;background:linear-gradient(115deg,#152a38,#101a29 65%);border-bottom:1px solid #8199a53b;gap:20px}
 .resume-modal-title{display:flex;align-items:center;gap:13px;min-width:0}
-.resume-modal-monogram{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border:1px solid #a1f1db80;border-radius:10px;color:#a1f1db;font-size:12px;font-weight:850;letter-spacing:-.07em}
-.resume-modal-title h2{margin:0;font-size:clamp(17px,1.7vw,25px);letter-spacing:-.03em;line-height:1.2;color:#f2f8f6}
-.resume-modal-title p{font-size:12px;margin:4px 0 0;color:#a8c8d1}
+.resume-modal-monogram{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid #a1f1db80;border-radius:10px;color:#a1f1db;font-size:13px;font-weight:850;letter-spacing:-.07em}
+.resume-modal-title h2{margin:0;font-size:clamp(17px,2vw,27px);letter-spacing:-.03em;line-height:1.2;color:#f2f8f6}
+.resume-modal-title p{font-size:13px;margin:5px 0 0;color:#a8c8d1}
 .resume-modal-close{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;border:1px solid #b8dfd961;background:#253644;color:white;border-radius:50%;font-size:29px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
 .resume-modal-close:hover{background:#a1f1db;color:#102b2b;transform:rotate(8deg)}
 .resume-modal-close:focus-visible{outline:2px solid #a1f1db;outline-offset:3px}
-.resume-modal-body{position:relative;flex:1;min-height:0;background:#111524}
-#resume-frame{display:block;width:100%;height:100%;border:0;background:#111524}
-.resume-modal-loading{position:absolute;inset:0;display:grid;place-content:center;color:#a1f1db;font-size:14px;pointer-events:none;background:#111524}
-.resume-modal-loading[hidden]{display:none}
+.resume-modal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#568e92 #101e2d;padding:clamp(20px,4vw,48px) clamp(20px,4.5vw,62px);background:radial-gradient(ellipse at 80% 0%,#203d4e55,transparent 50%),#0d1825}
+.resume-intro{margin:0 0 25px;font-size:15px;line-height:1.55;color:#c4d6e2;max-width:720px}
+.resume-timeline{position:relative;border-left:1px solid #567b83;padding-left:25px}
+.resume-role{position:relative;display:grid;grid-template-columns:minmax(135px,23%) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid #7f9cad25}
+.resume-role:first-child{padding-top:2px}.resume-role:last-child{border-bottom:0;padding-bottom:0}
+.resume-role::before{content:"";position:absolute;left:-30px;top:32px;width:9px;height:9px;border-radius:50%;background:#a1f1db;box-shadow:0 0 12px #a1f1db80}
+.resume-role:first-child::before{top:11px}
+.resume-role-date>span{color:#a1f1db;display:block;font-size:12px;font-weight:750;letter-spacing:.035em;text-transform:uppercase;line-height:1.45}
+.resume-role-date small{display:block;margin-top:7px;font-size:12px;color:#9cb4c5}
+.resume-role-main h3{font-size:clamp(18px,2vw,24px);line-height:1.18;letter-spacing:-.025em;color:#f4f7f9;margin:0}
+.resume-company{font-size:15px;color:#a1f1db;font-weight:750;margin-top:7px}
+.resume-role-main p{font-size:14px;line-height:1.65;color:#c4d2de;margin:13px 0}
+.resume-tags{display:flex;flex-wrap:wrap;gap:6px}
+.resume-tags span{display:inline-block;padding:4px 9px;border:1px solid #9dc9da29;border-radius:99px;color:#b6c9d6;background:#d1e6f409;font-size:11px;line-height:1.2}
 body.resume-modal-open{overflow:hidden}
-@media(max-width:620px){#resume-dialog{width:100vw;height:100dvh;border-radius:0;border:0}.resume-modal-head{padding:12px 14px}.resume-modal-title p{font-size:11px}.resume-modal-monogram{width:34px;height:34px}}
+@media(max-width:620px){#resume-dialog{width:100vw;height:100dvh;border-radius:0;border:0}.resume-modal-head{padding:12px 14px}.resume-modal-title p{font-size:11px}.resume-modal-monogram{width:34px;height:34px}.resume-modal-body{padding:22px 18px}.resume-timeline{padding-left:18px}.resume-role{grid-template-columns:1fr;gap:9px;padding-block:23px}.resume-role::before{left:-23px}.resume-role-date small{display:inline;margin:0 0 0 8px}.resume-role-date>span{display:inline}}
 @media(prefers-reduced-motion:reduce){#resume-dialog[open]{animation:none}.resume-modal-close{transition:none}}
 </style></head>
 <body>
@@ -1197,36 +1207,24 @@ if('IntersectionObserver'in window){new IntersectionObserver(e=>{visible=e[0].is
 })();
 </script>
 <dialog id="resume-dialog" aria-labelledby="resume-dialog-title">
- <header class="resume-modal-head"><div class="resume-modal-title"><div class="resume-modal-monogram" aria-hidden="true">NCM</div><div><h2 id="resume-dialog-title">Nicole Chernow-Martinez · Résumé</h2><p>Career experience, expertise &amp; portfolio</p></div></div><button class="resume-modal-close" type="button" aria-label="Close résumé" title="Close résumé" autofocus>×</button></header>
- <div class="resume-modal-body"><div class="resume-modal-loading" role="status">Loading résumé…</div><iframe id="resume-frame" title="Nicole Chernow-Martinez's interactive résumé and portfolio" src="about:blank"></iframe></div>
+<header class="resume-modal-head"><div class="resume-modal-title"><div class="resume-modal-monogram" aria-hidden="true">NCM</div><div><h2 id="resume-dialog-title">Nicole Chernow-Martinez · Résumé</h2><p>Enterprise Product &amp; Platform Leadership</p></div></div><button class="resume-modal-close" type="button" aria-label="Close résumé" title="Close résumé" autofocus>×</button></header>
+<div class="resume-modal-body" tabindex="0" aria-label="Career history"><p class="resume-intro">Fifteen years of platform ownership, systems integration, and AI-enabled product delivery across fintech, insurance, and lending.</p><div class="resume-timeline"><article class="resume-role"><div class="resume-role-date"><span>Nov 2025 – Present</span><small>San Diego, CA</small></div><div class="resume-role-main"><h3>Founder, CEO &amp; CPO</h3><div class="resume-company">Agentics Growth Lab</div><p>Founded an AI product studio and designed, built, and deployed a portfolio of enterprise AI platforms and operational products demonstrating governance, product strategy, customer experience, workflow automation, custom agentic workflow design, and responsible AI in regulated environments. Each product built on the principle that AI proposes and humans decide.</p><div class="resume-tags"><span >Human-in-the-Loop AI</span><span >AdvisorOS</span><span >EOS</span><span >FinOps Studio</span><span >Britney</span><span >Caroline</span><span >Scout</span><span >Claude API</span><span >Privacy-First</span></div></div></article>
+<article class="resume-role"><div class="resume-role-date"><span>May – Nov 2025</span><small>San Diego, CA</small></div><div class="resume-role-main"><h3>Technical Product Manager, Digital Platforms &amp; PaaS</h3><div class="resume-company">ICW Group</div><p>Led a platform product organization of 6 Product Owners across ICW's digital platforms and PaaS infrastructure. Reduced release cycles by 40% through process modernization and delivery rhythm improvements.</p><div class="resume-tags"><span >PaaS</span><span >Release Optimization</span><span >Team Leadership</span><span >Insurance Tech</span></div></div></article>
+<article class="resume-role"><div class="resume-role-date"><span>Jan 2024 – Feb 2025</span><small>Santa Ana, CA</small></div><div class="resume-role-main"><h3>Product Manager / Senior Product Owner</h3><div class="resume-company">First American</div><p>Owned end-to-end product delivery for digital payment rail integrations including ACH, wire, and RTP. Managed complex vendor integrations with Jack Henry, Fiserv, and Bottomline Technologies.</p><div class="resume-tags"><span >ACH</span><span >Wire</span><span >RTP</span><span >Jack Henry</span><span >Fiserv</span><span >Bottomline</span></div></div></article>
+<article class="resume-role"><div class="resume-role-date"><span>Jun 2022 – Sep 2023</span><small>Scottsdale, AZ</small></div><div class="resume-role-main"><h3>Product Manager / Platform Product Owner</h3><div class="resume-company">Finance of America</div><p>Platform product owner across the mortgage lending lifecycle — owning integrations with Salesforce, Five9, and Plaid while maintaining SOX compliance across all platform touchpoints.</p><div class="resume-tags"><span >Salesforce</span><span >Five9</span><span >Plaid</span><span >SOX Compliance</span><span >Mortgage Tech</span></div></div></article>
+<article class="resume-role"><div class="resume-role-date"><span>Dec 2020 – Apr 2022</span><small>San Diego, CA</small></div><div class="resume-role-main"><h3>Technical Product Owner &amp; Scrum Master</h3><div class="resume-company">Tealium</div><p>Technical PM and Scrum Master on Tealium's SaaS big data platform. Owned the product roadmap for IAM capabilities and API infrastructure, enabling enterprise customers to manage data collection and activation at scale.</p><div class="resume-tags"><span >SaaS Platform</span><span >Big Data</span><span >IAM</span><span >APIs</span><span >Scrum</span></div></div></article>
+<article class="resume-role"><div class="resume-role-date"><span>Mar 2005 – Nov 2020</span><small>San Diego, CA</small></div><div class="resume-role-main"><h3>Assistant Vice President</h3><div class="resume-company">Wells Fargo</div><p>Fifteen years at Wells Fargo spanning mortgage systems, risk operations, and enterprise Agile transformation. Contributed to 80+ loan lifecycle initiatives across origination, servicing, and default management.</p><div class="resume-tags"><span >Mortgage Systems</span><span >Risk Operations</span><span >Agile Transformation</span><span >Loan Lifecycle</span><span >15 Years</span></div></div></article></div></div>
 </dialog>
 <script>
 (()=>{'use strict';
-const dialog=document.getElementById('resume-dialog'),frame=document.getElementById('resume-frame'),close=dialog.querySelector('.resume-modal-close'),loading=dialog.querySelector('.resume-modal-loading');
-let trigger=null,activeDestination='';
+const dialog=document.getElementById('resume-dialog'),close=dialog.querySelector('.resume-modal-close'),body=dialog.querySelector('.resume-modal-body');let trigger=null;
 const track=(name,params)=>{try{if(typeof gtag==='function')gtag('event',name,{source:'cinematic_home',...params});}catch(_){}};
-function openResume(a){
- if(!dialog.showModal)return false;
- trigger=a;const url=new URL(a.getAttribute('href'),location.href);if(!url.hash)url.hash='experience';
- url.searchParams.set('view','resume');activeDestination=url.hash.slice(1);
- loading.hidden=false;dialog.showModal();document.body.classList.add('resume-modal-open');close.focus({preventScroll:true});frame.src=url.href;
- track('portfolio_resume_open',{destination:activeDestination});return true;
-}
+function openResume(a){if(!dialog.showModal)return false;trigger=a;dialog.showModal();document.body.classList.add('resume-modal-open');body.scrollTop=0;close.focus({preventScroll:true});track('portfolio_resume_open',{destination:'experience'});return true;}
 function closeResume(){if(dialog.open)dialog.close();}
 close.addEventListener('click',closeResume);
 dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeResume();});
-dialog.addEventListener('close',()=>{document.body.classList.remove('resume-modal-open');frame.src='about:blank';loading.hidden=false;track('portfolio_resume_close',{destination:activeDestination});if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null;});
-frame.addEventListener('load',()=>{
- if(!dialog.open)return;
- try{
-  const doc=frame.contentDocument;if(!doc||doc.URL==='about:blank')return;
-  const st=doc.createElement('style');st.textContent='#hero,#aglwb,#aglwf,#aglwclose,#hero-video-modal{display:none!important} #explore-dashboard{padding-top:100px!important} .nav-brand-stack{flex-shrink:0}';doc.head.append(st);
-  const home=doc.querySelector('.nav-logo');if(home){home.textContent='NCM · Résumé';home.title='Return to homepage';home.addEventListener('click',e=>{e.preventDefault();closeResume();});}
-  doc.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeResume();}});
-  const target=doc.getElementById(activeDestination);if(target){requestAnimationFrame(()=>{const child=frame.contentWindow;if(child&&target.getBoundingClientRect().height>0){const y=target.getBoundingClientRect().top+child.scrollY-88;child.scrollTo({top:Math.max(0,y),behavior:'instant'});}});}
- }catch(_){}finally{loading.hidden=true;}
-});
-document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="full-portfolio.html"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(openResume(a))e.preventDefault();});
+dialog.addEventListener('close',()=>{document.body.classList.remove('resume-modal-open');track('portfolio_resume_close',{destination:'experience'});if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null;});
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href="full-portfolio.html"],a[href="full-portfolio.html#experience"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(openResume(a))e.preventDefault();});
 })();
 </script></body>
 </html>
