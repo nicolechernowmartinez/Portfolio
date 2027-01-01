@@ -427,6 +427,7 @@ body.resume-modal-open{overflow:hidden}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.mobile-reel-stills span{animation:none!important;display:none}.hero-reel video{visibility:hidden}.hero{padding-top:102px}}
 @media(max-width:360px){.hero .actions .pill{padding:10px 13px;font-size:12px}.vision-heading .h2{font-size:35px}.vision-phases button{padding:6px 9px}}
 </style>
+<style>.cursor.touch{width:13px;height:13px;box-shadow:0 0 13px var(--cursor-glow),0 0 0 2px var(--cursor-ring);}</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
@@ -463,9 +464,26 @@ body.resume-modal-open{overflow:hidden}
 (()=>{'use strict';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dot=document.querySelector('.cursor');let px=0,py=0,dx=0,dy=0,seen=false;
-if(matchMedia('(pointer:fine)').matches&&!reduced){
- window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;if(!seen){dx=px;dy=py;seen=true;}dot.classList.add('visible');dot.classList.toggle('hover',!!e.target.closest('a,button'));},{passive:true});
- document.addEventListener('pointerleave',()=>{dot.classList.remove('visible');seen=false;});
+if(!reduced){
+ let touchId=null, touchMode=false, hideTimer=0, frame=0;
+ function hideDot(){clearTimeout(hideTimer);dot.classList.remove('visible','hover','touch');seen=false;touchMode=false;if(frame){cancelAnimationFrame(frame);frame=0;}}
+ function showDot(x,y,isTouch,target){
+  clearTimeout(hideTimer);touchMode=isTouch;px=x;py=y;
+  if(!seen){dx=drawX();dy=drawY();seen=true;dot.style.left=dx+'px';dot.style.top=dy+'px';}
+  dot.classList.toggle('touch',isTouch);dot.classList.toggle('hover',!isTouch&&!!target?.closest?.('a,button'));
+  dot.classList.add('visible');if(!frame)frame=requestAnimationFrame(move);
+ }
+ const drawX=()=>touchMode?Math.max(8,Math.min(innerWidth-8,px)):px;
+ const drawY=()=>touchMode?Math.max(8,Math.min(innerHeight-8,py<40?py+26:py-26)):py;
+ window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||touchId!==null)return;showDot(e.clientX,e.clientY,false,e.target);},{passive:true});
+ document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&touchId===null&&!touchMode)hideDot();});
+ // Passive touch events keep tracking even during native scrolling, without capturing taps.
+ window.addEventListener('touchstart',e=>{if(touchId!==null)return;const t=e.changedTouches[0];if(!t)return;touchId=t.identifier;showDot(t.clientX,t.clientY,true,e.target);},{passive:true});
+ window.addEventListener('touchmove',e=>{const t=Array.from(e.touches).find(t=>t.identifier===touchId);if(t)showDot(t.clientX,t.clientY,true,e.target);},{passive:true});
+ function endTouch(e){const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;touchId=null;hideTimer=setTimeout(hideDot,360);}
+ window.addEventListener('touchend',endTouch,{passive:true});window.addEventListener('touchcancel',endTouch,{passive:true});
+ window.addEventListener('blur',()=>{touchId=null;hideDot();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){touchId=null;hideDot();}});
  const heroColors=[
  ['#ff897b','#ffe3d6','#ff715a','#ff897b30'],['#ffd07d','#fff0bc','#ffbe60','#ffd07d30'],['#9bf6cc','#e3fff3','#79f3b8','#9bf6cc30'],['#70e3f9','#e1fbff','#45d1ff','#70e3f930'],['#81b6ff','#e1edff','#408fff','#81b6ff30'],['#d3a8ff','#f5e6ff','#be83ff','#d3a8ff30'],['#ff94cc','#ffe4f2','#ff62b5','#ff94cc30']
  ];
@@ -493,7 +511,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
    else palette=heroAccent(now);
    const key=palette.join('|');if(key===colorKey)return;colorKey=key;['--cursor-fill','--cursor-stroke','--cursor-glow','--cursor-ring'].forEach((v,i)=>dot.style.setProperty(v,palette[i]));
  }
- const move=(now=0)=>{dx+=(px-dx)*.18;dy+=(py-dy)*.18;dot.style.left=dx+'px';dot.style.top=dy+'px';tint(now);requestAnimationFrame(move)};move();
+ const move=(now=0)=>{frame=0;if(!seen)return;const ease=touchMode?.6:.18;dx+=(drawX()-dx)*ease;dy+=(drawY()-dy)*ease;dot.style.left=dx+'px';dot.style.top=dy+'px';tint(now);frame=requestAnimationFrame(move);};
 }
 const reveals=document.querySelectorAll('[data-reveal]');if('IntersectionObserver'in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.13});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('shown'));
 const bar=document.querySelector('.progress');const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
