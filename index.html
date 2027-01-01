@@ -184,9 +184,9 @@ dialog{position:fixed;background:#0c1221;color:white;border:1px solid #c2f0dc4d;
 .highlight-toggle:hover{background:#253a45}
 @keyframes ncmHighlightTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .hero-highlights:hover .highlight-track,.hero-highlights[data-hero-paused=true] .highlight-track{animation-play-state:paused}
-.hero-highlights[data-paused=true] .highlight-viewport,.highlight-viewport:focus-within{overflow-x:auto;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}
-.hero-highlights[data-paused=true] .highlight-track,.highlight-viewport:focus-within .highlight-track{animation:none;transform:none;will-change:auto}
-.hero-highlights[data-paused=true] .highlight-group[aria-hidden=true],.highlight-viewport:focus-within .highlight-group[aria-hidden=true]{display:none}
+.hero-highlights[data-paused=true] .highlight-viewport,.highlight-viewport:has(.highlight-pill:focus-visible){overflow-x:auto;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}
+.hero-highlights[data-paused=true] .highlight-track,.highlight-viewport:has(.highlight-pill:focus-visible) .highlight-track{animation:none;transform:none;will-change:auto}
+.hero-highlights[data-paused=true] .highlight-group[aria-hidden=true],.highlight-viewport:has(.highlight-pill:focus-visible) .highlight-group[aria-hidden=true]{display:none}
 @media(max-width:650px){.hero{padding-bottom:118px}.hero-highlights{bottom:67px;gap:7px}.highlight-pill{font-size:11px;min-height:32px;padding:7px 11px}.highlight-toggle{width:32px;height:32px}.highlight-group{gap:8px;padding-right:8px}}
 @media(prefers-reduced-motion:reduce){.highlight-track{animation:none!important;transform:none}.highlight-viewport{overflow-x:auto;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}.highlight-group[aria-hidden=true]{display:none}.highlight-toggle{display:none}}
 </style>
