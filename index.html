@@ -452,6 +452,53 @@ body.resume-modal-open{overflow:hidden}
  .highlight-viewport{touch-action:pan-x pan-y pinch-zoom}
 }
 </style>
+<style id="mobile-industry-showcase">
+.domain-mobile-cases[hidden]{display:none!important}
+@media (max-width:700px), (max-width:950px) and (pointer:coarse){
+ .domain-showcase.domain-mobile{min-height:0;padding-block:38px 36px;align-items:flex-start}
+ .domain-mobile .domain-layout{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+ .domain-mobile .domain-intro,.domain-mobile .domain-domainlist,.domain-mobile .domain-center,.domain-mobile .domain-mobile-cases{grid-column:1;min-width:0;width:100%;max-width:100%}
+ .domain-mobile .domain-intro{grid-row:1}
+ .domain-mobile .domain-intro .h2{font-size:clamp(39px,10.3vw,58px);letter-spacing:-.04em;line-height:1.04;margin:10px 0 11px}
+ .domain-mobile .domain-intro p{font-size:15px;line-height:1.47;margin:0 0 10px;max-width:none}
+ .domain-mobile .domain-all{font-size:12px}
+ .domain-mobile .domain-domainlist{grid-row:2}
+ .domain-mobile .domain-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .domain-mobile .domain-tab{height:51px;min-height:51px;padding:5px 7px;gap:6px;border:1px solid #adc7cc;border-radius:10px;background:#ffffff88;align-items:center;box-shadow:none}
+ .domain-mobile .domain-tab .num{width:26px;height:26px;font-size:10px;box-shadow:none}
+ .domain-mobile .domain-tab strong{font-size:clamp(11px,3.1vw,14px);line-height:1.17;letter-spacing:-.01em;overflow-wrap:normal}
+ .domain-mobile .domain-tab small,.domain-mobile .domain-arrow{display:none}
+ .domain-mobile .domain-tab[aria-expanded=true]{border-color:var(--domain-color);background:var(--domain-light);box-shadow:inset 0 0 0 1px var(--domain-color)}
+ .domain-mobile .domain-tab[aria-expanded=true] .num{box-shadow:none}
+ .domain-mobile .domain-center{grid-row:3;justify-self:stretch}
+ .domain-mobile .domain-panel-head{min-height:65px;align-items:center;gap:8px;margin:0 0 9px}
+ .domain-mobile .domain-panel-head h3{font-size:clamp(22px,6vw,29px);line-height:1.14;margin:0 0 4px;letter-spacing:-.035em}
+ .domain-mobile .domain-panel-head p{font-size:12px;line-height:1.35}
+ .domain-mobile .domain-motion{width:34px;height:34px}
+ .domain-mobile .domain-reel{width:100%}
+ .domain-mobile .domain-viewport{aspect-ratio:1.46}
+ .domain-mobile .domain-reel-footer{min-height:84px;gap:8px;padding:9px 10px}
+ .domain-mobile .domain-reel-footer>div{min-width:0}
+ .domain-mobile .domain-reel-footer strong{font-size:13px;line-height:1.2}
+ .domain-mobile .domain-reel-footer p{font-size:11px;line-height:1.28}
+ .domain-mobile #domain-demo-link{font-size:10px;padding:10px 9px;white-space:nowrap;flex-shrink:0}
+ .domain-mobile .domain-reel-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-height:46px;margin:8px 0 0}
+ .domain-mobile .domain-reel-bottom .domain-note{text-align:left;font-size:10px}
+ .domain-mobile .domain-scene-nav{gap:5px}
+ .domain-mobile .domain-scene-btn{height:25px;min-width:25px}
+ .domain-mobile .domain-mobile-cases{grid-row:4;border-top:1px solid #a9c1c6;padding-top:11px}
+ .domain-mobile .domain-mobile-cases h4{font-size:13px;line-height:1.25;margin:0 0 8px;color:#203c44;font-weight:800}
+ .domain-mobile .domain-mobile-case-list{height:148px;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#a5bbc0 transparent;padding-right:3px}
+ .domain-mobile .domain-mobile-case-list .domain-apps{display:none;opacity:1;transition:none}
+ .domain-mobile .domain-mobile-case-list .domain-apps[aria-hidden=false]{display:block}
+ .domain-mobile .domain-mobile-case-list .domain-apps-inner{padding:0;overflow:visible;gap:4px}
+ .domain-mobile .domain-mobile-case-list .domain-app-row{min-height:43px;gap:7px;padding:7px 8px;background:#ffffff99}
+ .domain-mobile .domain-mobile-case-list .domain-app-row:first-child,.domain-mobile .domain-mobile-case-list .domain-app-row:last-child{margin:0}
+ .domain-mobile .domain-mobile-case-list .domain-app-row.is-current{border-left-color:var(--domain-color);background:var(--domain-light)}
+ .domain-mobile .domain-mobile-case-list .domain-app-select{font-size:13px;line-height:1.28}
+ .domain-mobile .domain-mobile-case-list .domain-app-case{font-size:11px;padding:8px 0}
+}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
@@ -1660,11 +1707,27 @@ let selected=0,scene=0,visible=false,paused=reduced,hover=false,focusHold=false,
 const src=s=>'domain-reel/'+s.file+'.webp';let lastDomain=-1;
 const domainList=section.querySelector('.domain-tabs');
 const entries=[...domainList.querySelectorAll('.domain-entry')];
+const appPanels=entries.map(entry=>entry.querySelector('.domain-apps'));
+const domainLayout=section.querySelector('.domain-layout'), domainMenu=section.querySelector('.domain-domainlist');
+const mobileMedia=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
+const mobileCases=document.createElement('div');mobileCases.className='domain-mobile-cases';mobileCases.hidden=true;
+const casesHeading=document.createElement('h4');casesHeading.textContent='Applications & case studies';
+const caseList=document.createElement('div');caseList.className='domain-mobile-case-list';caseList.setAttribute('role','group');caseList.setAttribute('aria-label','Applications and case studies for the selected industry');
+mobileCases.append(casesHeading,caseList);domainLayout.append(mobileCases);
+function syncDomainLayout(){
+ const mobile=mobileMedia.matches;
+ if(mobile===section.classList.contains('domain-mobile'))return;
+ section.classList.toggle('domain-mobile',mobile);
+ if(mobile){domainLayout.insertBefore(domainMenu,center);appPanels.forEach(panel=>caseList.append(panel));mobileCases.hidden=false;}
+ else{appPanels.forEach((panel,i)=>entries[i].append(panel));domainLayout.insertBefore(center,domainMenu);mobileCases.hidden=true;}
+}
+syncDomainLayout();mobileMedia.addEventListener?.('change',syncDomainLayout);
+
 const caseIds={'Ask My Bank':'ask-my-bank','Payments Operations Command Center':'payments-operations-command-center','AI PayPilot':'ai-paypilot','Your Favorite Loan Company':'your-favorite-loan-company','AdvisorOS':'advisor-os','AI Trading Desk':'ai-trading-desk','Product Growth Intelligence':'product-growth-intelligence','Product Second Brain':'product-second-brain','EventIQ':'eventiq','Six Sigma HVAC Demo':'six-sigma-hvac-demo','Pool AI Demo Studio':'agl-pool-ai-demo-studio','Career Buzz':'career-buzz','My Bloom Buddy':'my-bloom-buddy','Idea Capture':'idea-capture','FounderOS':'founderos','FinOps Studio':'fin-ops-studio','Agentic Incident Lab':'agentic-incidents-lab'};
 const caseBase='https://alg-website-brewing.vercel.app/?case=';
 const rows=[];
 domains.forEach((d,i)=>{
- const panel=entries[i].querySelector('.domain-apps-inner'),products=[...new Set(d.shots.map(x=>x.app))];
+ const panel=appPanels[i].querySelector('.domain-apps-inner'),products=[...new Set(d.shots.map(x=>x.app))];
  if(d.id==='business_workflows')products.push('Agentic Incident Lab');
  products.forEach(app=>{
  const first=d.shots.findIndex(x=>x.app===app),row=document.createElement('div');row.className='domain-app-row';
@@ -1680,12 +1743,13 @@ function impression(){if(!visible)return;const d=domains[selected],s=d.shots[sce
 function toggleMotion(){const stop=paused||hover||focusHold||!visible||document.hidden;section.classList.toggle('domain-paused',stop);clearTimeout(timer);timer=0;if(!stop)timer=setTimeout(advance,duration());}
 function restartAnimation(el){el.style.animation='none';void el.offsetWidth;el.style.animation='';}
 function render(){const d=domains[selected],s=d.shots[scene];section.style.setProperty('--domain-duration',(duration()/1000)+'s');section.style.setProperty('--domain-color',d.color);section.style.setProperty('--domain-light',d.light);section.style.setProperty('--domain-bg',d.bg);
- tabs.forEach((tab,k)=>{const active=k===selected,panel=entries[k].querySelector('.domain-apps');tab.setAttribute('aria-expanded',String(active));entries[k].classList.toggle('is-open',active);panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});center.setAttribute('aria-labelledby',tabs[selected].id);
+ tabs.forEach((tab,k)=>{const active=k===selected,panel=appPanels[k];tab.setAttribute('aria-expanded',String(active));entries[k].classList.toggle('is-open',active);panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});center.setAttribute('aria-labelledby',tabs[selected].id);
  document.getElementById('domain-title').textContent=d.name;document.getElementById('domain-description').textContent=d.desc;document.getElementById('domain-app-name').textContent=s.app;document.getElementById('domain-step-title').textContent=s.title;document.getElementById('domain-step-desc').textContent=s.desc;link.href=s.url;link.dataset.product=s.app;
  img.src=src(s);img.alt=s.app+' — '+s.title+' (actual demo screen)';reel.style.setProperty('--cursor-x',s.x+'%');reel.style.setProperty('--cursor-y',s.y+'%');reel.style.setProperty('--zoom-x',s.x+'%');reel.style.setProperty('--zoom-y',s.y+'%');
  [img,reel.querySelector('.domain-sim-cursor'),reel.querySelector('.domain-click-ring')].forEach(restartAnimation);
  const progress=document.getElementById('domain-progress');progress.classList.remove('domain-progress');void progress.offsetWidth;progress.classList.add('domain-progress');
  if(lastDomain!==selected){
+   caseList.scrollTop=0;
    nav.replaceChildren(...d.shots.map((item,k)=>{const b=document.createElement('button');b.type='button';b.className='domain-scene-btn';b.dataset.scene=k;b.textContent=k+1;b.title=item.app+' · '+item.title;return b;}));
    lastDomain=selected;
  }
@@ -1703,12 +1767,25 @@ function setPaused(value){paused=value;pause.setAttribute('aria-pressed',String(
 pause.addEventListener('click',()=>setPaused(!paused));
 if(reduced){pause.setAttribute('aria-pressed','true');pause.setAttribute('aria-label','Play automatic showcase');pause.textContent='▶';}
 // Hold only while a visitor is reading/interacting with the accordion.
-domainList.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;toggleMotion();}});domainList.addEventListener('pointerleave',()=>{hover=false;toggleMotion();});domainList.addEventListener('focusin',e=>{focusHold=e.target.matches(':focus-visible');toggleMotion();});domainList.addEventListener('focusout',()=>{queueMicrotask(()=>{focusHold=domainList.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');toggleMotion();});});
+[domainList,mobileCases].forEach(region=>{
+ region.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;toggleMotion();}});
+ region.addEventListener('pointerleave',()=>{hover=false;toggleMotion();});
+ region.addEventListener('focusin',e=>{focusHold=e.target.matches(':focus-visible');toggleMotion();});
+ region.addEventListener('focusout',()=>{queueMicrotask(()=>{focusHold=(domainList.contains(document.activeElement)||mobileCases.contains(document.activeElement))&&document.activeElement.matches(':focus-visible');toggleMotion();});});
+});
+let caseTouchTimer=0;
+mobileCases.addEventListener('touchstart',()=>{clearTimeout(caseTouchTimer);hover=true;toggleMotion();},{passive:true});
+function releaseCaseTouch(){clearTimeout(caseTouchTimer);caseTouchTimer=setTimeout(()=>{hover=false;toggleMotion();},900);}
+mobileCases.addEventListener('touchend',releaseCaseTouch,{passive:true});mobileCases.addEventListener('touchcancel',releaseCaseTouch,{passive:true});
 
 
 document.addEventListener('visibilitychange',toggleMotion);
 render();
-if('IntersectionObserver'in window){new IntersectionObserver(e=>{visible=e[0].isIntersecting;section.classList.toggle('domain-visible',visible);if(visible){prefetch();impression();}toggleMotion();},{threshold:.18}).observe(section);}else{visible=true;section.classList.add('domain-visible');prefetch();impression();toggleMotion();}
+if('IntersectionObserver'in window){
+ const observer=new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;section.classList.toggle('domain-visible',visible);if(visible){prefetch();impression();}toggleMotion();},{threshold:.18});
+ function observePreview(){observer.disconnect();visible=false;section.classList.remove('domain-visible');toggleMotion();observer.observe(mobileMedia.matches?center:section);}
+ observePreview();mobileMedia.addEventListener?.('change',observePreview);
+}else{visible=true;section.classList.add('domain-visible');prefetch();impression();toggleMotion();}
 })();
 </script>
 
