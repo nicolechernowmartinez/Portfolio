@@ -431,7 +431,7 @@ body.resume-modal-open{overflow:hidden}
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
-<header class="top"><a class="mark" href="#welcome" aria-label="Nicole Chernow-Martinez home"><b>NCM</b><span>Nicole Chernow-Martinez</span></a><nav class="nav" aria-label="Main navigation"><a href="#story">About</a><a href="#leadership-approach">Live work &amp; domains</a><a href="#approach">Approach</a><a href="#connect">Contact</a></nav></header>
+<header class="top"><a class="mark" href="./" aria-label="Nicole Chernow-Martinez home — refresh portfolio" title="Refresh portfolio"><b>NCM</b><span>Nicole Chernow-Martinez</span></a><nav class="nav" aria-label="Main navigation"><a href="#story">About</a><a href="#leadership-approach">Live work &amp; domains</a><a href="#approach">Approach</a><a href="#connect">Contact</a></nav></header>
 <main>
 <section class="scene hero" id="welcome" aria-labelledby="hero-title">
 <div class="hero-media" aria-hidden="true"></div><canvas id="flow" aria-hidden="true"></canvas><div class="hero-reel" aria-hidden="true"><div class="mobile-reel-stills" aria-hidden="true"><span style="--still:url('mobile-reel/whiteboard.webp');--delay:0.00s"></span><span style="--still:url('mobile-reel/dashboard.webp');--delay:1.24s"></span><span style="--still:url('mobile-reel/portrait.webp');--delay:2.48s"></span><span style="--still:url('mobile-reel/laptop.webp');--delay:3.72s"></span><span style="--still:url('mobile-reel/meeting.webp');--delay:4.96s"></span><span style="--still:url('mobile-reel/operations.webp');--delay:6.20s"></span><span style="--still:url('mobile-reel/keyboard.webp');--delay:7.44s"></span></div><video id="hero-movie" class="is-active" src="ncm-cinematic-v2.mp4" poster="ncm-reel-v2.webp" muted playsinline preload="auto" aria-hidden="true"></video><video id="hero-movie-alt" src="ncm-cinematic-loop-v3.mp4" muted playsinline preload="metadata" aria-hidden="true"></video><div class="reel-cut-veil"></div><div class="reel-caption">Illustrative cinematic reel</div></div><canvas id="kinetic-ncm" aria-hidden="true"></canvas><button type="button" class="reel-toggle" aria-pressed="false" aria-label="Pause background motion">❚❚ Pause motion</button>
@@ -463,6 +463,20 @@ body.resume-modal-open{overflow:hidden}
 <script>
 (()=>{'use strict';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The brand mark restarts the portfolio, including all animations and the opening reel.
+const homeMark=document.querySelector('.top .mark');let homeReloadPending=false;
+homeMark.addEventListener('click',e=>{
+ if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(homeReloadPending)return;homeReloadPending=true;
+ // Let the existing click confetti render briefly before navigation.
+ setTimeout(()=>{
+  const url=new URL(location.href);url.hash='';
+  history.replaceState(history.state,'',url.href);
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  location.reload();
+ },reduced?0:220);
+});
 const dot=document.querySelector('.cursor');let px=0,py=0,dx=0,dy=0,seen=false;
 if(!reduced){
  let touchId=null, touchMode=false, hideTimer=0, frame=0;
